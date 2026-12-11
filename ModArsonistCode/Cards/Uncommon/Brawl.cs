@@ -1,3 +1,7 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
 using MegaCrit.Sts2.Core.CardSelection;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
@@ -31,17 +35,17 @@ public class Brawl() : ModArsonistCard(0,
         PlayerChoiceContext choiceContext,
         CardPlay play)
     {
-        this.DynamicVars["xValue"].BaseValue = this.ResolveEnergyXValue();
+        DynamicVars["xValue"].BaseValue = ResolveEnergyXValue();
         await DamageCmd.Attack(DynamicVars.Damage.BaseValue)
-            .WithHitCount(this.ResolveEnergyXValue())
+            .WithHitCount(ResolveEnergyXValue())
             .FromCard(this, play)
-            .Targeting(play.Target)
+            .Targeting(play.Target!)
             .WithHitFx("vfx/vfx_attack_slash")
             .Execute(choiceContext);
-        if (this.DynamicVars["xValue"].BaseValue == 0)
+        if (DynamicVars["xValue"].BaseValue == 0)
             return;
-        CardSelectorPrefs prefs = new CardSelectorPrefs(this.SelectionScreenPrompt, (int)this.DynamicVars["xValue"].BaseValue);
-        foreach(CardModel card in (await CardSelectCmd.FromHand(choiceContext, this.Owner, prefs, (Func<CardModel, bool>) (c => !c.GetKeywordsWithSources(KeywordSources.Local).Contains(ArsonistKeywords.Ferment)), this)).ToList<CardModel>())
+        CardSelectorPrefs prefs = new CardSelectorPrefs(SelectionScreenPrompt, (int)DynamicVars["xValue"].BaseValue);
+        foreach(CardModel card in (await CardSelectCmd.FromHand(choiceContext, Owner, prefs, (Func<CardModel, bool>) (c => !c.GetKeywordsWithSources(KeywordSources.Local).Contains(ArsonistKeywords.Ferment)), this)).ToList())
         {
             //CardCmd.ApplyKeyword(card, ArsonistKeywords.Ferment);
             await ArsonistCmd.Ferment(choiceContext, card, Owner);
@@ -50,6 +54,6 @@ public class Brawl() : ModArsonistCard(0,
 
     protected override void OnUpgrade()
     {
-        this.DynamicVars.Damage.UpgradeValueBy(3);
+        DynamicVars.Damage.UpgradeValueBy(3);
     }
 }

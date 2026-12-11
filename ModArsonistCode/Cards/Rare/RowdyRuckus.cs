@@ -1,3 +1,7 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Combat.History.Entries;
 using MegaCrit.Sts2.Core.Commands;
@@ -21,15 +25,15 @@ public class RowdyRuckus() : ModArsonistCard(2,
         new CalculationBaseVar(0),
         new CalculationExtraVar(1),
         new CalculatedVar("CalculatedHits").WithMultiplier((Func<CardModel, Creature, Decimal>)
-            ((card, _) => (Decimal) (card.Owner.PlayerCombatState.AllCards.Where<CardModel>(new Func<CardModel, bool>(c => c.Keywords.Contains(ArsonistKeywords.Ferment))).ToList<CardModel>()).Count()+1))
+            ((card, _) => (Decimal) card.Owner.PlayerCombatState.AllCards.Where(new Func<CardModel, bool>(c => c.Keywords.Contains(ArsonistKeywords.Ferment))).ToList().Count()+1))
     ];
 
     protected override async Task OnPlay(
         PlayerChoiceContext choiceContext,
         CardPlay play)
     {
-        await DamageCmd.Attack(this.DynamicVars.Damage.BaseValue)
-            .WithHitCount((int) ((CalculatedVar) this.DynamicVars["CalculatedHits"]).Calculate(play.Target))
+        await DamageCmd.Attack(DynamicVars.Damage.BaseValue)
+            .WithHitCount((int) ((CalculatedVar) DynamicVars["CalculatedHits"]).Calculate(play.Target))
             .FromCard( this, play)
             .Targeting(play.Target)
             .WithHitFx("vfx/vfx_attack_slash")
@@ -39,6 +43,6 @@ public class RowdyRuckus() : ModArsonistCard(2,
 
     protected override void OnUpgrade()
     {
-        this.DynamicVars.Damage.UpgradeValueBy(2);
+        DynamicVars.Damage.UpgradeValueBy(2);
     }
 }

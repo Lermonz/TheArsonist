@@ -1,3 +1,6 @@
+using System;
+using System.Collections.Generic;
+using System.Threading.Tasks;
 using BaseLib.Extensions;
 using BaseLib.Hooks;
 using Godot;
@@ -29,8 +32,8 @@ public class DousePower() : ModArsonistPower
         bool powderKeg = player.HasPower<PowderKegPower>();
         await CreatureCmd.Damage(
             new ThrowingPlayerChoiceContext(), 
-            this.Owner, 
-            this.Amount * (powderKeg ? (1+(Decimal)player.Creature.GetPowerAmount<PowderKegPower>()/100) : 1), 
+            Owner, 
+            Amount * (powderKeg ? (1+(Decimal)player.Creature.GetPowerAmount<PowderKegPower>()/100) : 1), 
             ValueProp.Move | ValueProp.Unpowered, 
             null, 
             null);
@@ -38,12 +41,12 @@ public class DousePower() : ModArsonistPower
     
     public override IEnumerable<HealthBarForecastSegment> GetHealthBarForecastSegments(HealthBarForecastContext context)
     {
-        if (this.Amount > 0) 
+        if (Amount > 0) 
         {
             return Owner.CombatState == null ? base.GetHealthBarForecastSegments(context) : 
                 [new HealthBarForecastSegment(
-                    base.Amount, new Color(0x8a8a8aFF), HealthBarForecastDirection.FromRight)]; // change the color to whatever you want the color of bar to be or whatever
+                    Amount, new Color(0x8a8a8aFF), HealthBarForecastDirection.FromRight)]; // change the color to whatever you want the color of bar to be or whatever
         }
-        return base.GetHealthBarForecastSegments(context); //default, aka, no health forecast. you wont need this if you dont do the if statement
+        return base.GetHealthBarForecastSegments(context); //default, aka, no health forecast. you won't need this if you don't do the if statement
     }
 }

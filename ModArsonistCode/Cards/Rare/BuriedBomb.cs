@@ -1,3 +1,7 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
 using MegaCrit.Sts2.Core.CardSelection;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
@@ -15,7 +19,7 @@ public class BuriedBomb() : ModArsonistCard(1,
     TargetType.AnyEnemy)
 {
     protected override IEnumerable<DynamicVar> CanonicalVars => [
-        new DamageVar(12, ValueProp.Move)
+        new DamageVar(10, ValueProp.Move)
     ];
     
     protected override HashSet<CardTag> CanonicalTags
@@ -32,17 +36,17 @@ public class BuriedBomb() : ModArsonistCard(1,
             .Targeting(play.Target)
             .WithHitFx("vfx/vfx_attack_slash")
             .Execute(choiceContext);
-        CardSelectorPrefs prefs = new CardSelectorPrefs(this.SelectionScreenPrompt, 1);
-        CardModel card = (await CardSelectCmd.FromCombatPile(choiceContext, PileType.Draw.GetPile(this.Owner), this.Owner, prefs, (Func<CardModel, bool>) (c => c.Type == CardType.Attack))).FirstOrDefault<CardModel>();
+        CardSelectorPrefs prefs = new CardSelectorPrefs(SelectionScreenPrompt, 1);
+        CardModel card = (await CardSelectCmd.FromCombatPile(choiceContext, PileType.Draw.GetPile(Owner), Owner, prefs, (Func<CardModel, bool>) (c => c.Type == CardType.Attack))).FirstOrDefault();
         //.Cards.Where<CardModel>((Func<CardModel, bool>) (c => c.Type == CardType.Attack && !c.Keywords.Contains(CardKeyword.Unplayable)))
         //^ if it would let me use type of <IEnumerable>CardModel i could make it exclusively show attacks, but i guess its just gonna be busted for right now
         if (card == null)
             return;
-        await CardCmd.AutoPlay(choiceContext, card, (Creature) null);
+        await CardCmd.AutoPlay(choiceContext, card, null);
     }
 
     protected override void OnUpgrade()
     {
-        this.DynamicVars.Damage.UpgradeValueBy(4);
+        DynamicVars.Damage.UpgradeValueBy(4);
     }
 }

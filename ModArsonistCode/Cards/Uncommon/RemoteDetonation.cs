@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+using System.Threading.Tasks;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
@@ -12,6 +14,7 @@ public class RemoteDetonation() : ModArsonistCard(2,
     CardType.Skill, CardRarity.Uncommon,
     TargetType.Self)
 {
+    public override bool GainsBlock => true;
     protected override IEnumerable<DynamicVar> CanonicalVars => [
         new BlockVar(13, ValueProp.Move),
         new PowerVar<IgniteNextTurnPower>(1)
@@ -32,6 +35,6 @@ public class RemoteDetonation() : ModArsonistCard(2,
 
     protected override void OnUpgrade()
     {
-        this.DynamicVars.Block.UpgradeValueBy(4);
+        DynamicVars.Block.UpgradeValueBy(4);
     }
 }

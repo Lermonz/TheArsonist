@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+using System.Threading.Tasks;
 using MegaCrit.Sts2.Core.CardSelection;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
@@ -36,13 +38,13 @@ public class OilBomb() : ModArsonistCard(1,
     {
         await PowerCmd.Apply<DousePower>(
             choiceContext,
-            this.CombatState?.HittableEnemies,
+            CombatState?.HittableEnemies,
             DynamicVars[nameof(DousePower)].BaseValue,
             Owner.Creature,
             this);
         await PowerCmd.Apply<WeakPower>(
             choiceContext,
-            this.CombatState?.HittableEnemies,
+            CombatState?.HittableEnemies,
             DynamicVars[nameof(WeakPower)].BaseValue,
             Owner.Creature,
             this);
@@ -50,6 +52,6 @@ public class OilBomb() : ModArsonistCard(1,
 
     protected override void OnUpgrade()
     {
-        this.DynamicVars[nameof(DousePower)].UpgradeValueBy(4);
+        DynamicVars[nameof(DousePower)].UpgradeValueBy(4);
     }
 }

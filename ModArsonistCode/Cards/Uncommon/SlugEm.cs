@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+using System.Threading.Tasks;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Commands.Builders;
 using MegaCrit.Sts2.Core.Entities.Cards;
@@ -41,15 +43,15 @@ public class SlugEm() : ModArsonistCard(1,
             .Execute(choiceContext);
         if (!_doMore)
             return;
-        await PlayerCmd.GainEnergy(this.DynamicVars.Energy.BaseValue, this.Owner);
+        await PlayerCmd.GainEnergy(DynamicVars.Energy.BaseValue, Owner);
         await CardPileCmd.Draw(
             choiceContext, 
-            this.DynamicVars.Cards.BaseValue, 
-            this.Owner);
+            DynamicVars.Cards.BaseValue, 
+            Owner);
     }
 
     protected override void OnUpgrade()
     {
-        this.DynamicVars.Damage.UpgradeValueBy(4);
+        DynamicVars.Damage.UpgradeValueBy(4);
     }
 }

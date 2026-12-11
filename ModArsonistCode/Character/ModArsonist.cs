@@ -1,4 +1,5 @@
-﻿using BaseLib.Abstracts;
+﻿using System.Collections.Generic;
+using BaseLib.Abstracts;
 using BaseLib.Utils.NodeFactories;
 using ModArsonist.ModArsonistCode.Extensions;
 using Godot;
@@ -15,11 +16,11 @@ public class ModArsonist : PlaceholderCharacterModel
 {
     public const string CharacterId = "ModArsonist";
 
-    public static readonly Color Color = new("ff6117");
+    public static readonly Color Color = new("ff7127");
     public override Color MapDrawingColor => new Color("dd3607");
 
     public override Color NameColor => Color;
-    public override CharacterGender Gender => CharacterGender.Masculine;
+    public override CharacterGender Gender => CharacterGender.Feminine;
     public override int StartingHp => 72;
 
     public override IEnumerable<CardModel> StartingDeck =>
@@ -59,10 +60,10 @@ public class ModArsonist : PlaceholderCharacterModel
         }
     }
 
-    public override string CustomIconTexturePath => "character_icon_char_name.png".CharacterUiPath();
+    public override string CustomIconTexturePath => "arsonist_char_icon.png".CharacterUiPath();
     public override string CustomCharacterSelectIconPath => "char_select_char_name.png".CharacterUiPath();
     public override string CustomCharacterSelectLockedIconPath => "char_select_char_name_locked.png".CharacterUiPath();
-    public override string CustomMapMarkerPath => "map_marker_char_name.png".CharacterUiPath();
+    public override string CustomMapMarkerPath => "arsonist_map_icon.png".CharacterUiPath();
     
     public override NCreatureVisuals? CreateCustomVisuals()
     {

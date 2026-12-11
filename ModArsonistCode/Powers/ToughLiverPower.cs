@@ -1,3 +1,5 @@
+using System;
+using System.Threading.Tasks;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Entities.Powers;
@@ -19,9 +21,9 @@ public class ToughLiverPower() : ModArsonistPower
     public override async Task AfterPowerAmountChanged(PlayerChoiceContext choiceContext, PowerModel power, decimal amount, Creature? applier,
         CardModel? cardSource)
     {
-        if (amount == 0 || power.GetTypeForAmount(amount) != PowerType.Debuff || power.Owner != this.Owner ||
-            power is ITemporaryPower || this.CombatState.CurrentSide != this.Owner.Side)
+        if (amount == 0 || power.GetTypeForAmount(amount) != PowerType.Debuff || power.Owner != Owner ||
+            power is ITemporaryPower || CombatState.CurrentSide != Owner.Side)
             return;
-        await CreatureCmd.GainBlock(this.Owner, (Decimal) this.Amount, ValueProp.Unpowered, null);
+        await CreatureCmd.GainBlock(Owner, Amount, ValueProp.Unpowered, null);
     }
 }

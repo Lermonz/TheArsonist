@@ -1,3 +1,6 @@
+using System;
+using System.Collections.Generic;
+using System.Threading.Tasks;
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
@@ -38,7 +41,7 @@ public class AutoFusePower() : ModArsonistPower
 
   public override PowerStackType StackType => PowerStackType.Counter;
 
-  public override int DisplayAmount => this.DynamicVars["CardsLeft"].IntValue;
+  public override int DisplayAmount => DynamicVars["CardsLeft"].IntValue;
 
   public override PowerInstanceType InstanceType => PowerInstanceType.Instanced;
   
@@ -50,26 +53,26 @@ public class AutoFusePower() : ModArsonistPower
 
   public override async Task AfterCardPlayed(PlayerChoiceContext choiceContext, CardPlay cardPlay)
   {
-    AutoFusePower.Data data;
-    if (cardPlay.Card.Owner != this.Owner.Player)
+    Data data;
+    if (cardPlay.Card.Owner != Owner.Player)
     {
       data = (AutoFusePower.Data) null;
     }
     else
     {
-      data = this.GetInternalData<AutoFusePower.Data>();
+      data = GetInternalData<AutoFusePower.Data>();
       if (data.alreadyApplied)
       {
-        --this.DynamicVars["CardsLeft"].BaseValue;
-        this.InvokeDisplayAmountChanged();
-        if (this.DynamicVars["CardsLeft"].IntValue <= 0)
+        --DynamicVars["CardsLeft"].BaseValue;
+        InvokeDisplayAmountChanged();
+        if (DynamicVars["CardsLeft"].IntValue <= 0)
         {
           await Cmd.Wait(0.5f);
           await ArsonistCmd.Ignite(choiceContext, cardPlay.Player);
-          this.DynamicVars["CardsLeft"].BaseValue = _cardTimer;
+          DynamicVars["CardsLeft"].BaseValue = _cardTimer;
         }
       }
-      this.InvokeDisplayAmountChanged();
+      InvokeDisplayAmountChanged();
       data.alreadyApplied = true;
       data = (AutoFusePower.Data) null;
     }
@@ -77,15 +80,15 @@ public class AutoFusePower() : ModArsonistPower
 
   public void SetCardTimer(Decimal cards)
   {
-    this.AssertMutable();
-    this.DynamicVars["CardsLeft"].BaseValue = cards;
+    AssertMutable();
+    DynamicVars["CardsLeft"].BaseValue = cards;
     _cardTimer = (int) cards;
   }
 
   public class Data
   {
     /// <summary>
-    /// We track this so we don't count the Panache card towards itself.
+    /// We track this so we don't count the AUTO-FUSE card towards itself.
     /// </summary>
     public bool alreadyApplied;
   }

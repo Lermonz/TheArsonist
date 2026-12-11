@@ -1,3 +1,6 @@
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Combat.History.Entries;
 using MegaCrit.Sts2.Core.Commands;
@@ -37,13 +40,13 @@ public class CausticChemicals() : ModArsonistCard(1,
             return;
         await PowerCmd.Apply<WeakPower>(
             new ThrowingPlayerChoiceContext(),
-            this.CombatState?.HittableEnemies,
+            CombatState?.HittableEnemies,
             DynamicVars[nameof(WeakPower)].BaseValue,
             Owner.Creature,
             this);
         await PowerCmd.Apply<VulnerablePower>(
             new ThrowingPlayerChoiceContext(),
-            this.CombatState?.HittableEnemies,
+            CombatState?.HittableEnemies,
             DynamicVars[nameof(VulnerablePower)].BaseValue,
             Owner.Creature,
             this);
@@ -51,8 +54,8 @@ public class CausticChemicals() : ModArsonistCard(1,
 
     protected override void OnUpgrade()
     {
-        this.DynamicVars[nameof(WeakPower)].UpgradeValueBy(1);
-        this.DynamicVars[nameof(VulnerablePower)].UpgradeValueBy(1);
+        DynamicVars[nameof(WeakPower)].UpgradeValueBy(1);
+        DynamicVars[nameof(VulnerablePower)].UpgradeValueBy(1);
     }
 
     private bool HasGainedDebuff()

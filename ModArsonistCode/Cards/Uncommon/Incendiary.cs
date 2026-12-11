@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+using System.Threading.Tasks;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Creatures;
@@ -36,12 +38,12 @@ public class Incendiary() : ModArsonistCard(1,
             DynamicVars[nameof(FlamingPower)].BaseValue,
             Owner.Creature,
             this);
-        await CardPileCmd.AutoPlayFromDrawPile(choiceContext, this.Owner, this.DynamicVars.Cards.IntValue, CardPilePosition.Top, false);
-        await CardPileCmd.AddGeneratedCardToCombat((CardModel)this.CombatState.CreateCard<Burn>(this.Owner), PileType.Hand, this.Owner);
+        await CardPileCmd.AutoPlayFromDrawPile(choiceContext, Owner, DynamicVars.Cards.IntValue, CardPilePosition.Top, false);
+        await CardPileCmd.AddGeneratedCardToCombat(CombatState.CreateCard<Burn>(Owner), PileType.Hand, Owner);
     }
 
     protected override void OnUpgrade()
     {
-        this.DynamicVars[nameof(FlamingPower)].UpgradeValueBy(1);
+        DynamicVars[nameof(FlamingPower)].UpgradeValueBy(1);
     }
 }

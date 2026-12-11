@@ -1,3 +1,7 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
@@ -24,15 +28,14 @@ public class RustyWrench() : ModArsonistRelic
         IReadOnlyList<Creature> participants,
         ICombatState combatState)
     {
-        if (!participants.Contains<Creature>(this.Owner.Creature) || this.Owner.PlayerCombatState.TurnNumber > 1)
+        if (!participants.Contains(Owner.Creature) || Owner.PlayerCombatState.TurnNumber > 1)
             return;
-        IReadOnlyList<CardModel> list1 = (IReadOnlyList<CardModel>) this.Owner.Character.CardPool.GetUnlockedCards(this.Owner.UnlockState, this.Owner.RunState.CardMultiplayerConstraint).Where<CardModel>((Func<CardModel, bool>) (c => c.Tags.Contains<CardTag>(ArsonistKeywords.Bomb))).ToList<CardModel>();
+        IReadOnlyList<CardModel> list1 = Owner.Character.CardPool.GetUnlockedCards(Owner.UnlockState, Owner.RunState.CardMultiplayerConstraint).Where((Func<CardModel, bool>) (c => c.Tags.Contains(ArsonistKeywords.Bomb))).ToList();
         if (list1.Count <= 0)
             return;
-        this.Flash();
-        List<CardModel> list2 = CardFactory.GetDistinctForCombat(this.Owner, (IEnumerable<CardModel>) list1, this.DynamicVars.Cards.IntValue, this.Owner.RunState.Rng.CombatCardGeneration).ToList<CardModel>();
-        this.Flash();
-        IReadOnlyList<CardPileAddResult> combat = await CardPileCmd.AddGeneratedCardsToCombat((IEnumerable<CardModel>) list2, PileType.Hand, this.Owner);
+        List<CardModel> list2 = CardFactory.GetDistinctForCombat(Owner, list1, DynamicVars.Cards.IntValue, Owner.RunState.Rng.CombatCardGeneration).ToList();
+        Flash();
+        IReadOnlyList<CardPileAddResult> combat = await CardPileCmd.AddGeneratedCardsToCombat(list2, PileType.Hand, Owner);
     }
 
     

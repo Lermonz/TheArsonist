@@ -1,3 +1,4 @@
+using System.Threading.Tasks;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Entities.Powers;
@@ -24,8 +25,8 @@ public class CausticChemicalsPower() : ModArsonistPower
             await PowerCmd.Apply<VulnerablePower>(
                 choiceContext,
                 power.Owner,
-                this.Amount,
-                this.Owner,
+                Amount,
+                Owner,
                 null);
         }
     }

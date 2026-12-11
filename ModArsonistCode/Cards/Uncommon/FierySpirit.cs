@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+using System.Threading.Tasks;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
@@ -27,12 +29,12 @@ public class FierySpirit() : ModArsonistCard(0,
         PlayerChoiceContext choiceContext,
         CardPlay play)
     {
-        await PlayerCmd.GainEnergy(this.DynamicVars["GainEnergy"].BaseValue, this.Owner);
-        await CardPileCmd.AddGeneratedCardToCombat((CardModel)this.CombatState.CreateCard<Burn>(this.Owner), PileType.Hand, this.Owner);
+        await PlayerCmd.GainEnergy(DynamicVars["GainEnergy"].BaseValue, Owner);
+        await CardPileCmd.AddGeneratedCardToCombat(CombatState.CreateCard<Burn>(Owner), PileType.Hand, Owner);
     }
 
     protected override void OnUpgrade()
     {
-        this.DynamicVars["GainEnergy"].UpgradeValueBy(1);
+        DynamicVars["GainEnergy"].UpgradeValueBy(1);
     }
 }

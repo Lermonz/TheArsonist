@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+using System.Threading.Tasks;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Creatures;
@@ -18,6 +20,7 @@ public class Boil() : ModArsonistCard(2,
     CardType.Skill, CardRarity.Uncommon,
     TargetType.AnyEnemy)
 {
+    public override bool GainsBlock => true;
     protected override IEnumerable<DynamicVar> CanonicalVars => [
         new BlockVar(14, ValueProp.Move),
         new PowerVar<DousePower>(11),
@@ -38,12 +41,12 @@ public class Boil() : ModArsonistCard(2,
             DynamicVars[nameof(DousePower)].BaseValue,
             Owner.Creature,
             this);
-        await CardPileCmd.AddGeneratedCardToCombat((CardModel)this.CombatState.CreateCard<Burn>(this.Owner), PileType.Hand, this.Owner);
+        await CardPileCmd.AddGeneratedCardToCombat(CombatState.CreateCard<Burn>(Owner), PileType.Hand, Owner);
     }
 
     protected override void OnUpgrade()
     {
-        this.DynamicVars.Block.UpgradeValueBy(2);
-        this.DynamicVars[nameof(DousePower)].UpgradeValueBy(2);
+        DynamicVars.Block.UpgradeValueBy(2);
+        DynamicVars[nameof(DousePower)].UpgradeValueBy(2);
     }
 }

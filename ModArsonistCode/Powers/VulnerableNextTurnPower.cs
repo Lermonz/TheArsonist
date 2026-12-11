@@ -1,3 +1,6 @@
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Creatures;
@@ -22,13 +25,13 @@ public class VulnerableNextTurnPower() : ModArsonistPower
         IReadOnlyList<Creature> participants,
         ICombatState combatState)
     {
-        if (!participants.Contains<Creature>(this.Owner))
+        if (!participants.Contains(Owner))
             return;
         await PowerCmd.Apply<VulnerablePower>(
             new ThrowingPlayerChoiceContext(),
-            this.Owner,
-            this.Amount,
-            this.Owner,
+            Owner,
+            Amount,
+            Owner,
             null);
         await PowerCmd.Remove((PowerModel) this);
     }

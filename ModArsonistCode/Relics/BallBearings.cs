@@ -1,3 +1,6 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Entities.Relics;
@@ -20,6 +23,6 @@ public class BallBearings() : ModArsonistRelic
     public override Decimal ModifyDamageAdditive(Creature? target, Decimal amount, ValueProp props,
         Creature? dealer, CardModel? cardSource, CardPlay? cardPlay)
     {
-        return !props.IsPoweredAttack() || cardSource == null || !cardSource.Tags.Contains<CardTag>(ArsonistKeywords.Bomb) || dealer != this.Owner.Creature && cardSource.Owner != this.Owner ? 0M : this.DynamicVars["ExtraDamage"].BaseValue;
+        return !props.IsPoweredAttack() || cardSource == null || !cardSource.Tags.Contains(ArsonistKeywords.Bomb) || dealer != Owner.Creature && cardSource.Owner != Owner ? 0 : DynamicVars["ExtraDamage"].BaseValue;
     }
 }

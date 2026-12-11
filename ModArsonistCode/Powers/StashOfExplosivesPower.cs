@@ -1,3 +1,7 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Combat.History.Entries;
 using MegaCrit.Sts2.Core.Commands;
@@ -39,25 +43,25 @@ public class StashOfExplosivesPower() : ModArsonistPower
 
     public override int DisplayAmount
   {
-    get => Math.Max(0, this.Amount - this.GetInternalData<StashOfExplosivesPower.Data>().bombsPlayed);
+    get => Math.Max(0, Amount - GetInternalData<StashOfExplosivesPower.Data>().bombsPlayed);
   }
 
-  protected override object InitInternalData() => (object) new StashOfExplosivesPower.Data();
+  protected override object InitInternalData() => new StashOfExplosivesPower.Data();
 
   public override Task AfterApplied(Creature? applier, CardModel? cardSource)
   {
-    this.SetBombsPlayed(CombatManager.Instance.History.Entries.OfType<CardPlayStartedEntry>().Count<CardPlayStartedEntry>((Func<CardPlayStartedEntry, bool>) (e => e.CardPlay.Card.Type == CardType.Attack && e.CardPlay.Player == this.Owner.Player && e.CardPlay.Resources.EnergyValue == 0 && e.HappenedThisTurn(this.CombatState))));
+    SetBombsPlayed(CombatManager.Instance.History.Entries.OfType<CardPlayStartedEntry>().Count((Func<CardPlayStartedEntry, bool>) (e => e.CardPlay.Card.Type == CardType.Attack && e.CardPlay.Player == Owner.Player && e.CardPlay.Resources.EnergyValue == 0 && e.HappenedThisTurn(CombatState))));
     return Task.CompletedTask;
   }
   
   public override async Task AfterCardPlayed(PlayerChoiceContext choiceContext, CardPlay cardPlay)
   {
-    if (cardPlay.Card.Owner.Creature != this.Owner || !cardPlay.Card.Tags.Contains(ArsonistKeywords.Bomb) || cardPlay.Card.IsDupe || this.GetInternalData<StashOfExplosivesPower.Data>().bombsPlayed >= this.Amount)
+    if (cardPlay.Card.Owner.Creature != Owner || !cardPlay.Card.Tags.Contains(ArsonistKeywords.Bomb) || cardPlay.Card.IsDupe || GetInternalData<StashOfExplosivesPower.Data>().bombsPlayed >= Amount)
       return;
-    CardCmd.PreviewCardPileAdd(await CardPileCmd.AddGeneratedCardToCombat(cardPlay.Card.CreateClone(), PileType.Draw, this.Owner.Player, CardPilePosition.Random), 1.5f);
-    this.Flash();
-    this.SetBombsPlayed(this.GetInternalData<StashOfExplosivesPower.Data>().bombsPlayed + 1);
-    this.InvokeDisplayAmountChanged();
+    CardCmd.PreviewCardPileAdd(await CardPileCmd.AddGeneratedCardToCombat(cardPlay.Card.CreateClone(), PileType.Draw, Owner.Player, CardPilePosition.Random), 1.5f);
+    Flash();
+    SetBombsPlayed(GetInternalData<StashOfExplosivesPower.Data>().bombsPlayed + 1);
+    InvokeDisplayAmountChanged();
   }
 
   // public override CardLocation ModifyCardPlayResultLocation(
@@ -87,17 +91,17 @@ public class StashOfExplosivesPower() : ModArsonistPower
     IReadOnlyList<Creature> participants,
     ICombatState combatState)
   {
-    if (!participants.Contains<Creature>(this.Owner))
+    if (!participants.Contains(Owner))
       return Task.CompletedTask;
-    this.SetBombsPlayed(0);
-    this.InvokeDisplayAmountChanged();
+    SetBombsPlayed(0);
+    InvokeDisplayAmountChanged();
     return Task.CompletedTask;
   }
 
   public void SetBombsPlayed(int value)
   {
-    this.GetInternalData<StashOfExplosivesPower.Data>().bombsPlayed = value;
-    this.InvokeDisplayAmountChanged();
+    GetInternalData<StashOfExplosivesPower.Data>().bombsPlayed = value;
+    InvokeDisplayAmountChanged();
   }
 
   public class Data

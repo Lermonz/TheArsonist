@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+using System.Threading.Tasks;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Creatures;
@@ -36,13 +38,13 @@ public class PrimedBomb() : ModArsonistCard(3,
     
     public async Task BeforeIgnite(PlayerChoiceContext choiceContext, Player player)
     {
-        if (this.Owner != player || this.Pile.Type == PileType.Discard || this.Pile.Type == PileType.Exhaust)
+        if (Owner != player || Pile.Type == PileType.Discard || Pile.Type == PileType.Exhaust)
             return;
-        await CardCmd.AutoPlay(choiceContext, this, (Creature)null);
+        await CardCmd.AutoPlay(choiceContext, this, null);
     }
 
     protected override void OnUpgrade()
     {
-        this.DynamicVars.Damage.UpgradeValueBy(6);
+        DynamicVars.Damage.UpgradeValueBy(6);
     }
 }

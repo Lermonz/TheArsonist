@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+using System.Threading.Tasks;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Entities.Players;
@@ -24,18 +26,18 @@ public class PowderKegPower() : ModArsonistPower, IAfterIgnite
     
     public async Task AfterIgnite(PlayerChoiceContext choiceContext, Player player)
     {
-        this.Flash();
+        Flash();
         await Cmd.CustomScaledWait(0.1f, 0.2f);
-        foreach (Creature creature in this.CombatState.Creatures)
+        foreach (Creature creature in CombatState.Creatures)
         {
             int fullDouse = creature.GetPowerAmount<DousePower>();
-            if (fullDouse > -this.DynamicVars[nameof(DousePower)].BaseValue)
+            if (fullDouse > -DynamicVars[nameof(DousePower)].BaseValue)
             {
                 await PowerCmd.Apply<DousePower>(
                     new ThrowingPlayerChoiceContext(),
                     creature,
-                    this.DynamicVars[nameof(DousePower)].BaseValue,
-                    this.Owner,
+                    DynamicVars[nameof(DousePower)].BaseValue,
+                    Owner,
                     null);
             }
             else
@@ -47,7 +49,7 @@ public class PowderKegPower() : ModArsonistPower, IAfterIgnite
     
     public void IncrementDouseRemove()
     {
-        this.AssertMutable();
-        this.DynamicVars[nameof(DousePower)].BaseValue -= 6;
+        AssertMutable();
+        DynamicVars[nameof(DousePower)].BaseValue -= 6;
     }
 }

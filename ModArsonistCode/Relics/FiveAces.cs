@@ -1,3 +1,7 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Relics;
@@ -21,7 +25,7 @@ public class FiveAces() : ModArsonistRelic
     
     public override int DisplayAmount
     {
-        get => !this.IsActivating ? this.DrawPilePlayed : this.DynamicVars.Cards.IntValue;
+        get => !IsActivating ? DrawPilePlayed : DynamicVars.Cards.IntValue;
     }
     
     protected override IEnumerable<DynamicVar> CanonicalVars => [
@@ -33,62 +37,60 @@ public class FiveAces() : ModArsonistRelic
     
     public bool IsActivating
     {
-        get => this._isActivating;
+        get => _isActivating;
         set
         {
-            this.AssertMutable();
-            this._isActivating = value;
-            this.UpdateDisplay();
+            AssertMutable();
+            _isActivating = value;
+            UpdateDisplay();
         }
     }
 
     [SavedProperty]
     public int DrawPilePlayed
     {
-        get => this._drawPilePlayed;
+        get => _drawPilePlayed;
         set
         {
-            this.AssertMutable();
-            if (this._drawPilePlayed == value)
+            AssertMutable();
+            if (_drawPilePlayed == value)
                 return;
-            this._drawPilePlayed = value;
-            this.UpdateDisplay();
+            _drawPilePlayed = value;
+            UpdateDisplay();
         }
     }
     
-    public int DrawPileThreshold => this.DynamicVars.Cards.IntValue;
+    public int DrawPileThreshold => DynamicVars.Cards.IntValue;
 
     public void UpdateDisplay()
     {
-        if (this.IsActivating)
-            this.Status = RelicStatus.Normal;
+        if (IsActivating)
+            Status = RelicStatus.Normal;
         else
-            this.Status = this.DrawPilePlayed == this.DrawPileThreshold - 1 ? RelicStatus.Active : RelicStatus.Normal;
-        this.InvokeDisplayAmountChanged();
+            Status = DrawPilePlayed == DrawPileThreshold - 1 ? RelicStatus.Active : RelicStatus.Normal;
+        InvokeDisplayAmountChanged();
     }
-
-    public void NotifySkillPlayed() => ++this.DrawPilePlayed;
 
     public override async Task AfterCardChangedPiles(CardModel card, PileType oldPileType, AbstractModel? clonedBy)
     {
-        if (card.Owner != this.Owner || oldPileType != PileType.Draw || card.Pile.Type != PileType.Play)
+        if (card.Owner != Owner || oldPileType != PileType.Draw || card.Pile.Type != PileType.Play)
             return;
-        this.DrawPilePlayed++;
-        if (this.DrawPilePlayed < this.DrawPileThreshold)
+        DrawPilePlayed++;
+        if (DrawPilePlayed < DrawPileThreshold)
             return;
-        TaskHelper.RunSafely(this.DoActivateVisuals());
-        Rng combatCardSelection = this.Owner.RunState.Rng.CombatCardSelection;
-        IReadOnlyList<CardModel> cards = PileType.Hand.GetPile(this.Owner).Cards;
-        List<CardModel> list = cards.Where<CardModel>((Func<CardModel, bool>) (c => c.EnergyCost.GetWithModifiers(CostModifiers.None) > 0 || c.BaseStarCost > 0)).ToList<CardModel>();
-        (((combatCardSelection.NextItem<CardModel>(list.Where<CardModel>((Func<CardModel, bool>) (c => c.CostsEnergyOrStars(true)))) ?? combatCardSelection.NextItem<CardModel>(cards.Where<CardModel>((Func<CardModel, bool>) (c => c.CostsEnergyOrStars(true))))) ?? combatCardSelection.NextItem<CardModel>((IEnumerable<CardModel>) list)) ?? combatCardSelection.NextItem<CardModel>((IEnumerable<CardModel>) cards))?.SetToFreeThisTurn();
-        this.DrawPilePlayed -= this.DrawPileThreshold;
+        TaskHelper.RunSafely(DoActivateVisuals());
+        Rng combatCardSelection = Owner.RunState.Rng.CombatCardSelection;
+        IReadOnlyList<CardModel> cards = PileType.Hand.GetPile(Owner).Cards;
+        List<CardModel> list = cards.Where((Func<CardModel, bool>) (c => c.EnergyCost.GetWithModifiers(CostModifiers.None) > 0 || c.BaseStarCost > 0)).ToList();
+        (((combatCardSelection.NextItem(list.Where((Func<CardModel, bool>) (c => c.CostsEnergyOrStars(true)))) ?? combatCardSelection.NextItem(cards.Where((Func<CardModel, bool>) (c => c.CostsEnergyOrStars(true))))) ?? combatCardSelection.NextItem(list)) ?? combatCardSelection.NextItem(cards))?.SetToFreeThisTurn();
+        DrawPilePlayed -= DrawPileThreshold;
     }
 
     public async Task DoActivateVisuals()
     {
-        this.IsActivating = true;
-        this.Flash();
+        IsActivating = true;
+        Flash();
         await Cmd.Wait(1f);
-        this.IsActivating = false;
+        IsActivating = false;
     }
 }

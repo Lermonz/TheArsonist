@@ -1,3 +1,4 @@
+using System.Threading.Tasks;
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Combat.History.Entries;
 using MegaCrit.Sts2.Core.Commands;
@@ -35,9 +36,9 @@ public class ApocalypseFormPower() : ModArsonistPower
     {
         if (card.Type != CardType.Attack || oldPileType != PileType.Hand || card.Pile.Type != PileType.Play)
             return;
-        this.Flash();
+        Flash();
         await Cmd.CustomScaledWait(0.1f, 0.2f);
-        await CardPileCmd.AutoPlayFromDrawPile(new ThrowingPlayerChoiceContext(), this.Owner.Player, this.Amount, CardPilePosition.Top, false);
+        await CardPileCmd.AutoPlayFromDrawPile(new ThrowingPlayerChoiceContext(), Owner.Player, Amount, CardPilePosition.Top, false);
     }
     
 }

@@ -1,3 +1,6 @@
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
@@ -24,9 +27,9 @@ public class DubiousFlask() : ModArsonistRelic
     public override int DisplayAmount {
         get
         {
-            return !this.IsActivating
-                ? this.DouseAppliedThisTurn % this.DynamicVars.Cards.IntValue
-                : this.DynamicVars.Cards.IntValue;
+            return !IsActivating
+                ? DouseAppliedThisTurn % DynamicVars.Cards.IntValue
+                : DynamicVars.Cards.IntValue;
         }
     }
     
@@ -40,38 +43,38 @@ public class DubiousFlask() : ModArsonistRelic
     
     public bool IsActivating
     {
-        get => this._isActivating;
+        get => _isActivating;
         set
         {
-            this.AssertMutable();
-            this._isActivating = value;
-            this.UpdateDisplay();
+            AssertMutable();
+            _isActivating = value;
+            UpdateDisplay();
         }
     }
 
     public int DouseAppliedThisTurn
     {
-        get => this._douseAppliedThisTurn;
+        get => _douseAppliedThisTurn;
         set
         {
-            this.AssertMutable();
-            this._douseAppliedThisTurn = value;
-            this.UpdateDisplay();
+            AssertMutable();
+            _douseAppliedThisTurn = value;
+            UpdateDisplay();
         }
     }
 
     public void UpdateDisplay()
     {
-        if (this.IsActivating || !CombatManager.Instance.IsInProgress)
+        if (IsActivating || !CombatManager.Instance.IsInProgress)
         {
-            this.Status = RelicStatus.Normal;
+            Status = RelicStatus.Normal;
         }
         else
         {
-            int intValue = this.DynamicVars.Cards.IntValue;
-            this.Status = this.DouseAppliedThisTurn % intValue == intValue - 1 ? RelicStatus.Active : RelicStatus.Normal;
+            int intValue = DynamicVars.Cards.IntValue;
+            Status = DouseAppliedThisTurn % intValue == intValue - 1 ? RelicStatus.Active : RelicStatus.Normal;
         }
-        this.InvokeDisplayAmountChanged();
+        InvokeDisplayAmountChanged();
     }
 
     public override Task BeforeSideTurnStart(

@@ -1,3 +1,4 @@
+using System.Threading.Tasks;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.Entities.Powers;
@@ -17,11 +18,11 @@ public class PyrophilePower() : ModArsonistPower
     
     public override bool ShouldPlayerResetEnergy(Player player)
     {
-        return player != this.Owner.Player || this.Amount < 1;
+        return player != Owner.Player || Amount < 1;
     }
 
     public override async Task AfterPlayerTurnStart(PlayerChoiceContext choiceContext, Player player)
     {
-        await PowerCmd.Decrement((PowerModel) this);
+        await PowerCmd.Decrement(this);
     }
 }

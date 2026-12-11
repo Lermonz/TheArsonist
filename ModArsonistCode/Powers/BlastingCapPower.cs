@@ -1,3 +1,7 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
@@ -21,9 +25,9 @@ public class BlastingCapPower() : ModArsonistPower
     public override decimal ModifyDamageMultiplicative(Creature? target, decimal amount, ValueProp props, Creature? dealer,
         CardModel? cardSource, CardPlay? cardPlay)
     {
-        if (!props.IsPoweredAttack() || cardSource == null || cardSource.Owner.Creature != this.Owner || !cardSource.Tags.Contains<CardTag>(ArsonistKeywords.Bomb))
+        if (!props.IsPoweredAttack() || cardSource == null || cardSource.Owner.Creature != Owner || !cardSource.Tags.Contains(ArsonistKeywords.Bomb))
             return 1;
-        return 1 + (Decimal) this.Amount;
+        return 1 + (Decimal) Amount;
     }
 
     public override async Task AfterSideTurnEnd(
@@ -31,7 +35,7 @@ public class BlastingCapPower() : ModArsonistPower
         CombatSide side,
         IEnumerable<Creature> participants)
     {
-        if (!participants.Contains<Creature>(this.Owner))
+        if (!participants.Contains(Owner))
             return;
         await PowerCmd.Decrement(this);
     }

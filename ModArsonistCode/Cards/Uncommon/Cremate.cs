@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+using System.Threading.Tasks;
 using MegaCrit.Sts2.Core.CardSelection;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
@@ -29,7 +31,7 @@ public class Cremate() : ModArsonistCard(1,
     {
         await DamageCmd.Attack(DynamicVars.Damage.BaseValue)
             .FromCard(this, play)
-            .Targeting(play.Target)
+            .Targeting(play.Target!)
             .WithHitFx("vfx/vfx_attack_slash")
             .Execute(choiceContext);
         await ArsonistCmd.Ignite(choiceContext, Owner);
@@ -37,6 +39,6 @@ public class Cremate() : ModArsonistCard(1,
 
     protected override void OnUpgrade()
     {
-        this.DynamicVars.Damage.UpgradeValueBy(3);
+        DynamicVars.Damage.UpgradeValueBy(3);
     }
 }

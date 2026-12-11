@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+using System.Threading.Tasks;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
@@ -29,13 +31,13 @@ public class WineCellar() : ModArsonistCard(1,
         await PowerCmd.Apply<WineCellarPower>(
             choiceContext,
             Owner.Creature,
-            this.DynamicVars.Energy.BaseValue,
+            DynamicVars.Energy.BaseValue,
             Owner.Creature,
             this);
     }
 
     protected override void OnUpgrade()
     {
-        this.DynamicVars[nameof(DousePower)].UpgradeValueBy(-3);
+        DynamicVars[nameof(DousePower)].UpgradeValueBy(-3);
     }
 }

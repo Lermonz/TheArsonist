@@ -1,3 +1,7 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Combat.History.Entries;
 using MegaCrit.Sts2.Core.Commands;
@@ -17,13 +21,14 @@ public class GasMask() : ModArsonistCard(1,
     CardType.Skill, CardRarity.Uncommon,
     TargetType.Self)
 {
+    public override bool GainsBlock => true;
     protected override IEnumerable<DynamicVar> CanonicalVars => [
         new CalculationBaseVar(8),
         new CalculationExtraVar(3),
         new CalculatedBlockVar(ValueProp.Move)
             .WithMultiplier(((Func<CardModel, Creature, Decimal>) ((card, _) => 
                 CombatManager.Instance.History.Entries.OfType<PowerReceivedEntry>()
-                    .Count<PowerReceivedEntry>((Func<PowerReceivedEntry, bool>) 
+                    .Count((Func<PowerReceivedEntry, bool>) 
                         (e => e.HappenedThisTurn(card.CombatState) && e.Power is DousePower && e.Applier == card.Owner.Creature))))!)
 
     ];

@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+using System.Threading.Tasks;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Creatures;
@@ -37,19 +39,19 @@ public class Flamethrower() : ModArsonistCard(2,
             .Execute(choiceContext);
         await PowerCmd.Apply<FlamingPower>(
             choiceContext,
-            this.CombatState?.HittableEnemies,
+            CombatState?.HittableEnemies,
             DynamicVars[nameof(FlamingPower)].BaseValue,
             Owner.Creature,
             this);
         for (int i = 0; i < 3; i++)
         {
-            await CardPileCmd.AddGeneratedCardToCombat((CardModel)this.CombatState.CreateCard<Burn>(this.Owner), PileType.Hand, this.Owner);
+            await CardPileCmd.AddGeneratedCardToCombat(CombatState.CreateCard<Burn>(Owner), PileType.Hand, Owner);
         }
     }
 
     protected override void OnUpgrade()
     {
-        this.DynamicVars.Damage.UpgradeValueBy(4);
-        this.DynamicVars[nameof(FlamingPower)].UpgradeValueBy(1);
+        DynamicVars.Damage.UpgradeValueBy(4);
+        DynamicVars[nameof(FlamingPower)].UpgradeValueBy(1);
     }
 }

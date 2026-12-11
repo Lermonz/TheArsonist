@@ -1,3 +1,6 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Entities.Relics;
@@ -28,7 +31,7 @@ public class CrumpledPaper() : ModArsonistRelic
         CardModel? cardSource,
         CardPlay? cardPlay)
     {
-        return !props.IsPoweredAttack() || cardSource == null || dealer != this.Owner.Creature && !this.Owner.Creature.Pets.Contains<Creature>(dealer) 
+        return !props.IsPoweredAttack() || cardSource == null || dealer != Owner.Creature && !Owner.Creature.Pets.Contains<Creature>(dealer) 
                || target == null || !target.HasPower<FlamingPower>() ? 1 : (Decimal) 1.5;
     }
 }

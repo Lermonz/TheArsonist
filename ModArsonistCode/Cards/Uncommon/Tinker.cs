@@ -1,3 +1,7 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Factories;
@@ -15,6 +19,7 @@ public class Tinker() : ModArsonistCard(1,
     CardType.Skill, CardRarity.Uncommon,
     TargetType.Self)
 {
+    public override bool GainsBlock => true;
     protected override IEnumerable<DynamicVar> CanonicalVars => [
         new BlockVar(9, ValueProp.Move),
         new CardsVar(2)
@@ -24,19 +29,16 @@ public class Tinker() : ModArsonistCard(1,
         PlayerChoiceContext choiceContext,
         CardPlay play)
     {
-        await CreatureCmd.TriggerAnim(this.Owner.Creature, "Cast", this.Owner.Character.CastAnimDelay);
         await CreatureCmd.GainBlock(Owner.Creature, DynamicVars.Block, play);
-        // IEnumerable<CardModel> list = (IEnumerable<CardModel>) PileType.Exhaust.GetPile(this.Owner).Cards
-        //     .Where<CardModel>((Func<CardModel, bool>) (c => c.Tags.Contains<CardTag>(CardTag.Shiv))).ToList<CardModel>();
-        IEnumerable<CardModel> list = (IEnumerable<CardModel>)CardFactory.GetDistinctForCombat(this.Owner,
-            ModelDb.CardPool<ModArsonistCardPool>().GetUnlockedCards(this.Owner.UnlockState, this.RunState.CardMultiplayerConstraint)
-                .Where<CardModel>((Func<CardModel, bool>) (c => c.Tags.Contains<CardTag>(ArsonistKeywords.Bomb))),
-                this.DynamicVars.Cards.IntValue, this.Owner.RunState.Rng.CombatCardGeneration);
+        IEnumerable<CardModel> list = CardFactory.GetDistinctForCombat(Owner,
+            ModelDb.CardPool<ModArsonistCardPool>().GetUnlockedCards(Owner.UnlockState, RunState.CardMultiplayerConstraint)
+                .Where((c => c.Tags.Contains(ArsonistKeywords.Bomb))),
+                DynamicVars.Cards.IntValue, Owner.RunState.Rng.CombatCardGeneration);
         foreach (CardModel card in list)
         {
-            if (this.IsUpgraded)
+            if (IsUpgraded)
                 CardCmd.Upgrade(card);
-            CardCmd.PreviewCardPileAdd(await CardPileCmd.AddGeneratedCardToCombat(card, PileType.Draw, this.Owner, CardPilePosition.Random));
+            CardCmd.PreviewCardPileAdd(await CardPileCmd.AddGeneratedCardToCombat(card, PileType.Draw, Owner, CardPilePosition.Random));
         }
 
     }

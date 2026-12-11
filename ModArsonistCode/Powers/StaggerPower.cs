@@ -1,3 +1,4 @@
+using System.Threading.Tasks;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Entities.Powers;
@@ -36,18 +37,18 @@ public class StaggerPower() : ModArsonistPower
             _isAlreadyApplying = false;
             return;
         }
-        if (amount != 0 && power.GetTypeForAmount(amount) == PowerType.Debuff && target == this.Owner)
+        if (amount != 0 && power.GetTypeForAmount(amount) == PowerType.Debuff && target == Owner)
             _powerModel = power;
     }
 
     public override async Task AfterPowerAmountChanged(PlayerChoiceContext choiceContext, PowerModel power, decimal amount, Creature? applier,
         CardModel? cardSource)
     {
-        if (_powerModel == null || this.Owner != power.Owner || _isAlreadyApplying || (power is StaggerPower && amount < 0))
+        if (_powerModel == null || Owner != power.Owner || _isAlreadyApplying || (power is StaggerPower && amount < 0))
             return;
         _isAlreadyApplying = true;
         await Cmd.Wait(0.1f);
-        await PowerCmd.Apply(choiceContext, power, this.Owner, amount, applier, null);
+        await PowerCmd.Apply(choiceContext, power, Owner, amount, applier, null);
         await PowerCmd.Decrement(this);
     }
 

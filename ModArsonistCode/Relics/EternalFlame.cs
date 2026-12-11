@@ -1,3 +1,6 @@
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Creatures;
@@ -29,9 +32,9 @@ public class EternalFlame() : ModArsonistRelic
     public override async Task BeforeSideTurnStart(PlayerChoiceContext choiceContext, CombatSide side, IReadOnlyList<Creature> participants,
         ICombatState combatState)
     {
-        foreach (Creature hittableEnemy in (IEnumerable<Creature>)this.Owner.Creature.CombatState.HittableEnemies)
+        foreach (Creature hittableEnemy in Owner.Creature.CombatState.HittableEnemies)
         {
-            if (!participants.Contains<Creature>(this.Owner.Creature) || !(this.Owner.PlayerCombatState.TurnNumber > 1))
+            if (!participants.Contains(Owner.Creature) || !(Owner.PlayerCombatState.TurnNumber > 1))
             {
                 await PowerCmd.Apply<DousePower>(
                     choiceContext,

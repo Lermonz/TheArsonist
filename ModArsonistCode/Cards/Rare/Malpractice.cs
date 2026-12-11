@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+using System.Threading.Tasks;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
@@ -19,7 +21,7 @@ public class Malpractice() : ModArsonistCard(2,
         PlayerChoiceContext choiceContext,
         CardPlay play)
     {
-        await CreatureCmd.TriggerAnim(this.Owner.Creature, "PowerUp", this.Owner.Character.PowerUpAnimDelay);
+        await CreatureCmd.TriggerAnim(Owner.Creature, "PowerUp", Owner.Character.PowerUpAnimDelay);
         (await PowerCmd.Apply<MalpracticePower>(
             choiceContext,
             Owner.Creature,
@@ -30,6 +32,6 @@ public class Malpractice() : ModArsonistCard(2,
 
     protected override void OnUpgrade()
     {
-        this.DynamicVars[nameof(MalpracticePower)].UpgradeValueBy(25);
+        DynamicVars[nameof(MalpracticePower)].UpgradeValueBy(25);
     }
 }

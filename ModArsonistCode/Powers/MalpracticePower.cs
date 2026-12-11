@@ -1,3 +1,6 @@
+using System;
+using System.Collections.Generic;
+using System.Threading.Tasks;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Creatures;
@@ -25,26 +28,26 @@ public class MalpracticePower() : ModArsonistPower
     public override decimal ModifyDamageMultiplicative(Creature? target, decimal amount, ValueProp props, Creature? dealer,
         CardModel? cardSource, CardPlay? cardPlay)
     {
-        if (!props.IsPoweredAttack() || cardSource == null || cardSource.Owner.Creature != this.Owner)
+        if (!props.IsPoweredAttack() || cardSource == null || cardSource.Owner.Creature != Owner)
             return 1;
-        return 1 + (Decimal) this.Amount / 100;
+        return 1 + (Decimal) Amount / 100;
     }
 
     public override async Task AfterCardPlayed(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
-        if (cardPlay.Player.Creature != this.Owner || cardPlay.Card.Type != CardType.Attack)
+        if (cardPlay.Player.Creature != Owner || cardPlay.Card.Type != CardType.Attack)
             return;
         await PowerCmd.Apply<DousePower>(
             choiceContext,
-            this.Owner,
+            Owner,
             DynamicVars[nameof(DousePower)].BaseValue,
-            this.Owner,
+            Owner,
             null);
     }
     
     public void IncrementDouse()
     {
-        this.AssertMutable();
-        ++this.DynamicVars[nameof(DousePower)].BaseValue;
+        AssertMutable();
+        ++DynamicVars[nameof(DousePower)].BaseValue;
     }
 }

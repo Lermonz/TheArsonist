@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+using System.Threading.Tasks;
 using BaseLib.Utils;
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;
@@ -38,7 +40,7 @@ public class FuelCanister() : ModArsonistCard(0,
         Player? creator = null)
     {
         IEnumerable<FuelCanister> fuelCanisters = FuelCanister.Create(owner, amount, combatState);
-        IReadOnlyList<CardPileAddResult> combat = await CardPileCmd.AddGeneratedCardsToCombat((IEnumerable<CardModel>) fuelCanisters, PileType.Hand, creator ?? owner);
+        IReadOnlyList<CardPileAddResult> combat = await CardPileCmd.AddGeneratedCardsToCombat(fuelCanisters, PileType.Hand, creator ?? owner);
         IEnumerable<FuelCanister> inHand = fuelCanisters;
         fuelCanisters = (IEnumerable<FuelCanister>) null;
         return inHand;
@@ -66,6 +68,6 @@ public class FuelCanister() : ModArsonistCard(0,
 
     protected override void OnUpgrade()
     {
-        this.DynamicVars[nameof(DousePower)].UpgradeValueBy(2);
+        DynamicVars[nameof(DousePower)].UpgradeValueBy(2);
     }
 }

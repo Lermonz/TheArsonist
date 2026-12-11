@@ -1,3 +1,6 @@
+using System;
+using System.Collections.Generic;
+using System.Threading.Tasks;
 using MegaCrit.Sts2.Core.CardSelection;
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;
@@ -23,7 +26,7 @@ public class AlcoholismPower() : ModArsonistPower
     
     public override Decimal ModifyHandDraw(Player player, Decimal count)
     {
-        return player != this.Owner.Player ? count : count + (Decimal) this.Amount;
+        return player != Owner.Player ? count : count + Amount;
     }
     
     protected override IEnumerable<DynamicVar> CanonicalVars => [
@@ -32,10 +35,10 @@ public class AlcoholismPower() : ModArsonistPower
 
     public override async Task AfterPlayerTurnStart(PlayerChoiceContext choiceContext, Player player)
     {
-        if (player != this.Owner.Player)
+        if (player != Owner.Player)
             return;
-        CardSelectorPrefs prefs = new CardSelectorPrefs(this.SelectionScreenPrompt, this.DynamicVars.Cards.IntValue);
-        foreach (CardModel card in await CardSelectCmd.FromHand(choiceContext, player, prefs, (Func<CardModel, bool>) (c => !c.GetKeywordsWithSources(KeywordSources.Local).Contains(ArsonistKeywords.Ferment)), (AbstractModel) this))
+        CardSelectorPrefs prefs = new CardSelectorPrefs(SelectionScreenPrompt, DynamicVars.Cards.IntValue);
+        foreach (CardModel card in await CardSelectCmd.FromHand(choiceContext, player, prefs, (Func<CardModel, bool>) (c => !c.GetKeywordsWithSources(KeywordSources.Local).Contains(ArsonistKeywords.Ferment)), this))
         {
             //CardCmd.ApplyKeyword(card, ArsonistKeywords.Ferment);
             await ArsonistCmd.Ferment(choiceContext, card, Owner.Player);
@@ -44,7 +47,7 @@ public class AlcoholismPower() : ModArsonistPower
 
     public void IncrementFerment()
     {
-        this.AssertMutable();
-        ++this.DynamicVars.Cards.BaseValue;
+        AssertMutable();
+        ++DynamicVars.Cards.BaseValue;
     }
 }

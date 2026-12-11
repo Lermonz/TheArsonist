@@ -1,3 +1,7 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
@@ -28,20 +32,20 @@ public class Boast() : ModArsonistCard(2,
     {
         await DamageCmd.Attack(DynamicVars.Damage.BaseValue)
             .FromCard(this, play)
-            .Targeting(play.Target)
+            .Targeting(play.Target!)
             .WithHitFx("vfx/vfx_attack_slash")
             .Execute(choiceContext);
-        IEnumerable<CardModel> cards = PileType.Draw.GetPile(this.Owner).Cards
-            .Where<CardModel>((Func<CardModel, bool>)(c =>
-                c.Type == CardType.Attack && !c.Keywords.Contains(CardKeyword.Unplayable))).ToList<CardModel>()
-            .StableShuffle<CardModel>(this.Owner.RunState.Rng.Shuffle).Take<CardModel>(this.DynamicVars.Cards.IntValue);
+        IEnumerable<CardModel> cards = PileType.Draw.GetPile(Owner).Cards
+            .Where(c =>
+                c.Type == CardType.Attack && !c.Keywords.Contains(CardKeyword.Unplayable)).ToList()
+            .StableShuffle(Owner.RunState.Rng.Shuffle).Take(DynamicVars.Cards.IntValue);
         if (cards.Count() < 1)
         {
-            await CardPileCmd.Shuffle(choiceContext, this.Owner);
-            cards = PileType.Draw.GetPile(this.Owner).Cards
-                .Where<CardModel>((Func<CardModel, bool>)(c =>
-                    c.Type == CardType.Attack && !c.Keywords.Contains(CardKeyword.Unplayable))).ToList<CardModel>()
-                .StableShuffle<CardModel>(this.Owner.RunState.Rng.Shuffle).Take<CardModel>(this.DynamicVars.Cards.IntValue);
+            await CardPileCmd.Shuffle(choiceContext, Owner);
+            cards = PileType.Draw.GetPile(Owner).Cards
+                .Where(c =>
+                    c.Type == CardType.Attack && !c.Keywords.Contains(CardKeyword.Unplayable)).ToList()
+                .StableShuffle(Owner.RunState.Rng.Shuffle).Take(DynamicVars.Cards.IntValue);
         }
         foreach (CardModel card in cards)
         {
@@ -49,11 +53,11 @@ public class Boast() : ModArsonistCard(2,
             {
                 if (card.TargetType == TargetType.AnyEnemy)
                 {
-                    Creature target = this.Owner.RunState.Rng.CombatTargets.NextItem<Creature>((IEnumerable<Creature>) this.CombatState.HittableEnemies);
+                    Creature target = this.Owner.RunState.Rng.CombatTargets.NextItem(CombatState.HittableEnemies);
                     await CardCmd.AutoPlay(choiceContext, card, target);
                 }
                 else
-                    await CardCmd.AutoPlay(choiceContext, card, (Creature) null);
+                    await CardCmd.AutoPlay(choiceContext, card, null);
             }
             else
                 break;
@@ -68,6 +72,6 @@ public class Boast() : ModArsonistCard(2,
 
     protected override void OnUpgrade()
     {
-        this.DynamicVars.Damage.UpgradeValueBy(4);
+        DynamicVars.Damage.UpgradeValueBy(4);
     }
 }

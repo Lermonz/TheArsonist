@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+using System.Threading.Tasks;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
@@ -34,6 +36,6 @@ public class SprayNozzle() : ModArsonistCard(1,
 
     protected override void OnUpgrade()
     {
-        this.DynamicVars[nameof(SprayNozzlePower)].UpgradeValueBy(2);
+        DynamicVars[nameof(SprayNozzlePower)].UpgradeValueBy(2);
     }
 }

@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+using System.Threading.Tasks;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
@@ -29,6 +31,6 @@ public class Torrefy() : ModArsonistCard(1,
 
     protected override void OnUpgrade()
     {
-        this.DynamicVars[nameof(TorrefyPower)].UpgradeValueBy(3);
+        DynamicVars[nameof(TorrefyPower)].UpgradeValueBy(3);
     }
 }

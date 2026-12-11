@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+using System.Threading.Tasks;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.Entities.Powers;
@@ -21,15 +23,15 @@ public class SprayNozzlePower() : ModArsonistPower
 
     public override async Task AfterPlayerTurnStart(PlayerChoiceContext choiceContext, Player player)
     {
-        if (player != this.Owner.Player)
+        if (player != Owner.Player)
             return;
-        this.Flash();
+        Flash();
         await Cmd.CustomScaledWait(0.15f, 0.3f);
         await PowerCmd.Apply<DousePower>(
             new ThrowingPlayerChoiceContext(),
-            this.CombatState.HittableEnemies,
-            this.Amount,
-            this.Owner,
+            CombatState.HittableEnemies,
+            Amount,
+            Owner,
             null);
     }
     

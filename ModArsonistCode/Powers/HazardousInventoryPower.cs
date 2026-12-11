@@ -1,3 +1,4 @@
+using System.Threading.Tasks;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Creatures;
@@ -21,7 +22,7 @@ public class HazardousInventoryPower() : ModArsonistPower
     
     public override async Task AfterCardChangedPiles(CardModel card, PileType oldPileType, AbstractModel? clonedBy)
     {
-        if (card.Owner != this.Owner.Player || oldPileType != PileType.Draw || card.Pile.Type != PileType.Play)
+        if (card.Owner != Owner.Player || oldPileType != PileType.Draw || card.Pile.Type != PileType.Play)
         {
             repeat = false;
             return;
@@ -32,13 +33,13 @@ public class HazardousInventoryPower() : ModArsonistPower
 
     public override int ModifyCardPlayCount(CardModel card, Creature? target, int playCount)
     {
-        return card.Owner.Creature != this.Owner || !repeat 
-            ? playCount : playCount + this.Amount;
+        return card.Owner.Creature != Owner || !repeat 
+            ? playCount : playCount + Amount;
     }
     
     public override Task AfterModifyingCardPlayCount(CardModel card)
     {
-        this.Flash();
+        Flash();
         Cmd.CustomScaledWait(0.1f, 0.2f);
         return Task.CompletedTask;
     }

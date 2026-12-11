@@ -1,3 +1,6 @@
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Creatures;
@@ -24,18 +27,18 @@ public class LongFusePower() : ModArsonistPower
         CombatSide side,
         IEnumerable<Creature> participants)
     {
-        if (!participants.Contains<Creature>(this.Owner))
+        if (!participants.Contains(Owner))
             return;
-        if (this.Amount > 1)
+        if (Amount > 1)
         {
-            await PowerCmd.Decrement((PowerModel) this);
+            await PowerCmd.Decrement(this);
         }
         else
         {
-            this.Flash();
+            Flash();
             await Cmd.CustomScaledWait(0.12f, 0.25f);
-            await ArsonistCmd.Ignite(choiceContext, this.Owner.Player);
-            await PowerCmd.Decrement((PowerModel) this);
+            await ArsonistCmd.Ignite(choiceContext, Owner.Player);
+            await PowerCmd.Decrement(this);
         }
     }
 

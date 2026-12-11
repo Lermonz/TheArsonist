@@ -1,3 +1,5 @@
+using System;
+using System.Collections.Generic;
 using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.Entities.Powers;
 using MegaCrit.Sts2.Core.HoverTips;
@@ -20,7 +22,7 @@ public class WineCellarPower() : ModArsonistPower
     
     public override Decimal ModifyMaxEnergy(Player player, Decimal amount)
     {
-        return player != this.Owner.Player ? amount : amount + (Decimal) this.Amount;
+        return player != Owner.Player ? amount : amount + Amount;
     }
     
 }

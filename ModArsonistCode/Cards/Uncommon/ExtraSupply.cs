@@ -1,3 +1,6 @@
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
@@ -24,7 +27,7 @@ public class ExtraSupply() : ModArsonistCard(0,
         PlayerChoiceContext choiceContext,
         CardPlay play)
     {
-        List<PropaneTank> list = PropaneTank.Create(Owner, DynamicVars.Cards.IntValue, CombatState).ToList<PropaneTank>();
+        List<PropaneTank> list = PropaneTank.Create(Owner, DynamicVars.Cards.IntValue, CombatState).ToList();
         if (IsUpgraded)
         {
             foreach (CardModel card in list)

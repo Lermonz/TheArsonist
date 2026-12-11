@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+using System.Threading.Tasks;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
@@ -24,12 +26,12 @@ public class BurnItAll() : ModArsonistCard(0,
         PlayerChoiceContext choiceContext,
         CardPlay play)
     {
-        int xValue = this.ResolveEnergyXValue();
-        if (this.IsUpgraded)
+        int xValue = ResolveEnergyXValue();
+        if (IsUpgraded)
             ++xValue;
         for (int i = 0; i < xValue; ++i)
         {
-            await ArsonistCmd.Ignite(choiceContext, this.Owner);
+            await ArsonistCmd.Ignite(choiceContext, Owner);
             if (i != xValue - 1)
                 await Cmd.CustomScaledWait(0.15f, 0.25f);
         }

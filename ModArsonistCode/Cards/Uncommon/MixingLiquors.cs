@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+using System.Threading.Tasks;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
@@ -27,8 +29,8 @@ public class MixingLiquors() : ModArsonistCard(1,
     {
         await CardPileCmd.Draw(
             choiceContext, 
-            this.DynamicVars.Cards.BaseValue, 
-            this.Owner);
+            DynamicVars.Cards.BaseValue, 
+            Owner);
         await PowerCmd.Apply<WeakPower>(
             choiceContext,
             Owner.Creature,
@@ -39,6 +41,6 @@ public class MixingLiquors() : ModArsonistCard(1,
 
     protected override void OnUpgrade()
     {
-        this.DynamicVars.Cards.UpgradeValueBy(1);
+        DynamicVars.Cards.UpgradeValueBy(1);
     }
 }

@@ -1,3 +1,5 @@
+using System;
+using System.Threading.Tasks;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Entities.Powers;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
@@ -22,12 +24,12 @@ public class OptimizePower() : ModArsonistPower
         Creature? target,
         CardModel? cardSource)
     {
-        return !(power is DousePower) || giver != this.Owner ? 0M : this.Amount;
+        return !(power is DousePower) || giver != Owner ? 0 : Amount;
     }
 
     public override Task AfterModifyingPowerAmountGiven(PowerModel power)
     {
-        this.Flash();
+        Flash();
         return Task.CompletedTask;
     }
 }

@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+using System.Threading.Tasks;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.Entities.Powers;
@@ -21,9 +23,9 @@ public class LoseEnergyNextTurnPower() : ModArsonistPower
     
     public override async Task AfterEnergyReset(Player player)
     {
-        if (player != this.Owner.Player)
+        if (player != Owner.Player)
             return;
-        await PlayerCmd.LoseEnergy(this.Amount, player);
+        await PlayerCmd.LoseEnergy(Amount, player);
         await PowerCmd.Remove(this);
     }
 }

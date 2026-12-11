@@ -1,3 +1,7 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
@@ -23,11 +27,11 @@ public class TemporaryConfusedPower() : ModArsonistPower
 
     public override async Task AfterApplied(Creature? applier, CardModel? cardSource)
     {
-        foreach (CardModel card in PileType.Hand.GetPile(this.Owner.Player).Cards.Where<CardModel>((Func<CardModel, bool>) (c => !c.EnergyCost.CostsX)))
+        foreach (CardModel card in PileType.Hand.GetPile(Owner.Player).Cards.Where((Func<CardModel, bool>) (c => !c.EnergyCost.CostsX)))
         {
             if (card.EnergyCost.GetWithModifiers(CostModifiers.None) >= 0)
             {
-                card.EnergyCost.SetThisTurnOrUntilPlayed(this.NextEnergyCost());
+                card.EnergyCost.SetThisTurnOrUntilPlayed(NextEnergyCost());
                 NCard.FindOnTable(card)?.PlayRandomizeCostAnim();
             }
         }
@@ -38,24 +42,24 @@ public class TemporaryConfusedPower() : ModArsonistPower
         CombatSide side,
         IEnumerable<Creature> participants)
     {
-        if (!participants.Contains<Creature>(this.Owner))
+        if (!participants.Contains(Owner))
             return;
-        await PowerCmd.Remove((PowerModel) this);
+        await PowerCmd.Remove(this);
     }
     
     public int NextEnergyCost()
     {
-        return this.TestEnergyCostOverride >= 0 ? this.TestEnergyCostOverride : this.Owner.Player.RunState.Rng.CombatEnergyCosts.NextInt(4);
+        return TestEnergyCostOverride >= 0 ? TestEnergyCostOverride : Owner.Player.RunState.Rng.CombatEnergyCosts.NextInt(4);
     }
     
     public int TestEnergyCostOverride
     {
-        get => this._testEnergyCostOverride;
+        get => _testEnergyCostOverride;
         set
         {
             TestMode.AssertOn();
-            this.AssertMutable();
-            this._testEnergyCostOverride = value;
+            AssertMutable();
+            _testEnergyCostOverride = value;
         }
     }
 }

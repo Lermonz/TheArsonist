@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+using System.Threading.Tasks;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
@@ -34,17 +36,17 @@ public class Engulf() : ModArsonistCard(2,
     {
         await PowerCmd.Apply<DousePower>(
             choiceContext,
-            this.CombatState?.HittableEnemies,
+            CombatState?.HittableEnemies,
             DynamicVars[nameof(DousePower)].BaseValue,
             Owner.Creature,
             this);
-        await ArsonistCmd.Ignite(choiceContext, this.Owner);
+        await ArsonistCmd.Ignite(choiceContext, Owner);
         await Cmd.CustomScaledWait(0.1f, 0.25f);
-        await ArsonistCmd.Ignite(choiceContext, this.Owner);
+        await ArsonistCmd.Ignite(choiceContext, Owner);
     }
 
     protected override void OnUpgrade()
     {
-        this.DynamicVars[nameof(DousePower)].UpgradeValueBy(4);
+        DynamicVars[nameof(DousePower)].UpgradeValueBy(4);
     }
 }

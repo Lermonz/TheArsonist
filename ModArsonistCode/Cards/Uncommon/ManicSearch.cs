@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+using System.Threading.Tasks;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Creatures;
@@ -26,11 +28,11 @@ public class ManicSearch() : ModArsonistCard(3,
         PlayerChoiceContext choiceContext,
         CardPlay play)
     {
-        await CardPileCmd.AutoPlayFromDrawPile(choiceContext, this.Owner, this.DynamicVars.Cards.IntValue, CardPilePosition.Top, false);
+        await CardPileCmd.AutoPlayFromDrawPile(choiceContext, Owner, DynamicVars.Cards.IntValue, CardPilePosition.Top, false);
     }
 
     protected override void OnUpgrade()
     {
-        this.DynamicVars.Cards.UpgradeValueBy(1);
+        DynamicVars.Cards.UpgradeValueBy(1);
     }
 }

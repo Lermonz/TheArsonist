@@ -1,3 +1,6 @@
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Creatures;
@@ -23,12 +26,12 @@ public class IgniteNextTurnPower() : ModArsonistPower
         IReadOnlyList<Creature> participants,
         ICombatState combatState)
     {
-        if (!participants.Contains<Creature>(this.Owner))
+        if (!participants.Contains(Owner))
             return;
-        this.Flash();
-        await Cmd.CustomScaledWait(0.12f, 0.25f);
-        await ArsonistCmd.Ignite(new ThrowingPlayerChoiceContext(), this.Owner.Player);
-        await PowerCmd.Remove((PowerModel) this);
+        Flash();
+        await Cmd.CustomScaledWait(0.15f, 0.25f);
+        await ArsonistCmd.Ignite(new ThrowingPlayerChoiceContext(), Owner.Player);
+        await PowerCmd.Remove(this);
     }
     
 }

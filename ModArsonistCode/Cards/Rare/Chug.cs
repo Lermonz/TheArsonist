@@ -1,3 +1,6 @@
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
@@ -32,12 +35,12 @@ public class Chug() : ModArsonistCard(0,
         PlayerChoiceContext choiceContext,
         CardPlay play)
     {
-        await PlayerCmd.GainEnergy(this.DynamicVars.Energy.BaseValue, this.Owner);
+        await PlayerCmd.GainEnergy(DynamicVars.Energy.BaseValue, Owner);
         await CardPileCmd.Draw(
             choiceContext, 
-            this.DynamicVars.Cards.BaseValue, 
-            this.Owner);
-        List<CardModel> list = PileType.Hand.GetPile(this.Owner).Cards.ToList<CardModel>();
+            DynamicVars.Cards.BaseValue, 
+            Owner);
+        List<CardModel> list = PileType.Hand.GetPile(Owner).Cards.ToList();
         foreach (CardModel card in list)
         {
             //CardCmd.ApplyKeyword(card, ArsonistKeywords.Ferment);
@@ -47,6 +50,6 @@ public class Chug() : ModArsonistCard(0,
 
     protected override void OnUpgrade()
     {
-        this.DynamicVars.Energy.UpgradeValueBy(1);
+        DynamicVars.Energy.UpgradeValueBy(1);
     }
 }

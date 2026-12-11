@@ -8,6 +8,6 @@ public class ModArsonistRelicPool : CustomRelicPoolModel
 {
     public override Color LabOutlineColor => ModArsonist.Color;
 
-    public override string BigEnergyIconPath => "charui/big_energy.png".ImagePath();
-    public override string TextEnergyIconPath => "charui/text_energy.png".ImagePath();
+    public override string BigEnergyIconPath => "charui/arsonist_energy_big2.png".ImagePath();
+    public override string TextEnergyIconPath => "charui/arsonist_energy.png".ImagePath();
 }

@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+using System.Threading.Tasks;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Creatures;
@@ -30,7 +32,7 @@ public class InebriationPower() : ModArsonistPower, IAfterFerment
         if (player != Owner.Player)
             return;
         Flash();
-        Creature target = this.Owner.Player.RunState.Rng.CombatTargets.NextItem<Creature>(CombatState.HittableEnemies);
+        Creature target = Owner.Player.RunState.Rng.CombatTargets.NextItem(CombatState.HittableEnemies);
         if (target == null)
             return;
         await PowerCmd.Apply<DousePower>(new ThrowingPlayerChoiceContext(), target, Amount, Owner, null);

@@ -1,3 +1,5 @@
+using System;
+using System.Threading.Tasks;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Entities.Powers;
@@ -23,7 +25,7 @@ public class EndlessRantPower() : ModArsonistPower
         CardModel? cardSource)
     {
         if (amount == 0 || power.GetTypeForAmount(amount) != PowerType.Debuff || !power.Owner.IsEnemy ||
-            power is ITemporaryPower || applier != this.Owner || _isAlreadyApplying || power is EndlessRantStrengthDownPower)
+            power is ITemporaryPower || applier != Owner || _isAlreadyApplying || power is EndlessRantStrengthDownPower)
         {
             if (power is EndlessRantStrengthDownPower)
             {
@@ -32,9 +34,9 @@ public class EndlessRantPower() : ModArsonistPower
             _isAlreadyApplying = false;
             return;
         }
-        this.Flash();
+        Flash();
         _isAlreadyApplying = true;
-        await PowerCmd.Apply<EndlessRantStrengthDownPower>(choiceContext, power.Owner, (Decimal) this.Amount, this.Owner, null);
+        await PowerCmd.Apply<EndlessRantStrengthDownPower>(choiceContext, power.Owner, Amount, Owner, null);
     }
     
     

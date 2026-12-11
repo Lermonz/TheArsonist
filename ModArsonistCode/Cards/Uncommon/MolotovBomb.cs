@@ -1,3 +1,6 @@
+using System;
+using System.Collections.Generic;
+using System.Threading.Tasks;
 using MegaCrit.Sts2.Core.CardSelection;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
@@ -38,7 +41,7 @@ public class MolotovBomb() : ModArsonistCard(2,
         out Decimal modifiedCost)
     {
         modifiedCost = originalCost;
-        if (card != this || originalCost <= 0 || !this.Keywords.Contains(ArsonistKeywords.Ferment))
+        if (card != this || originalCost <= 0 || !Keywords.Contains(ArsonistKeywords.Ferment))
             return false;
         modifiedCost = Math.Max(0, originalCost - 2);
         return true;
@@ -63,7 +66,7 @@ public class MolotovBomb() : ModArsonistCard(2,
 
     protected override void OnUpgrade()
     {
-        this.DynamicVars.Damage.UpgradeValueBy(1);
-        this.DynamicVars[nameof(FlamingPower)].UpgradeValueBy(1);
+        DynamicVars.Damage.UpgradeValueBy(1);
+        DynamicVars[nameof(FlamingPower)].UpgradeValueBy(1);
     }
 }

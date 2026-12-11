@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+using System.Threading.Tasks;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.Entities.Powers;
@@ -28,7 +30,7 @@ public class TakeCoverPower() : ModArsonistPower, IBeforeIgnite
         if (player != Owner.Player)
             return;
         Flash();
-        await CreatureCmd.GainBlock(player.Creature, this.Amount,ValueProp.Unpowered, null);
+        await CreatureCmd.GainBlock(player.Creature, Amount,ValueProp.Unpowered, null);
     }
 
     

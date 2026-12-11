@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+using System.Threading.Tasks;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
@@ -19,16 +21,16 @@ public class AutoFuse() : ModArsonistCard(1,
         PlayerChoiceContext choiceContext,
         CardPlay play)
     {
-        ((await PowerCmd.Apply<AutoFusePower>(
+        (await PowerCmd.Apply<AutoFusePower>(
             choiceContext,
             Owner.Creature,
             DynamicVars[nameof(AutoFusePower)].BaseValue,
             Owner.Creature,
-            this))!).SetCardTimer(this.DynamicVars[nameof(AutoFusePower)].BaseValue);
+            this))!.SetCardTimer(DynamicVars[nameof(AutoFusePower)].BaseValue);
     }
 
     protected override void OnUpgrade()
     {
-        this.DynamicVars[nameof(AutoFusePower)].UpgradeValueBy(-3);
+        DynamicVars[nameof(AutoFusePower)].UpgradeValueBy(-3);
     }
 }

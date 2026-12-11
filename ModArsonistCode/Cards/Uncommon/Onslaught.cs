@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+using System.Threading.Tasks;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Creatures;
@@ -39,8 +41,8 @@ public class Onslaught() : ModArsonistCard(1,
         PlayerChoiceContext choiceContext,
         CardPlay play)
     {
-        await DamageCmd.Attack(this.DynamicVars.Damage.BaseValue).WithHitCount((int) 
-            ((CalculatedVar) this.DynamicVars["CalculatedHits"])
+        await DamageCmd.Attack(DynamicVars.Damage.BaseValue).WithHitCount((int) 
+            ((CalculatedVar) DynamicVars["CalculatedHits"])
             .Calculate(play.Target))
             .FromCard(this, play)
             .Targeting(play.Target)
@@ -51,6 +53,6 @@ public class Onslaught() : ModArsonistCard(1,
 
     protected override void OnUpgrade()
     {
-        this.DynamicVars.Damage.UpgradeValueBy(2);
+       DynamicVars.Damage.UpgradeValueBy(2);
     }
 }
