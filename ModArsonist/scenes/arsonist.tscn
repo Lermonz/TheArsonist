@@ -1,0 +1,29 @@
+[gd_scene load_steps=2 format=3 uid="uid://bn8wqnlewv10"]
+
+[ext_resource type="Texture2D" uid="uid://caj3i8io0xv7m" path="res://ModArsonist/character/arsonist_sketch1.png" id="1_3t42d"]
+
+[node name="arsonist" type="Node2D"]
+
+[node name="Bounds" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_left = -81.0
+offset_top = -294.0
+offset_right = 96.0
+offset_bottom = 1.0
+
+[node name="CenterPos" type="Marker2D" parent="."]
+position = Vector2(0, -160)
+
+[node name="IntentPos" type="Marker2D" parent="."]
+position = Vector2(0, -380)
+
+[node name="OrbPos" type="Marker2D" parent="."]
+position = Vector2(0, -330)
+
+[node name="TalkPos" type="Marker2D" parent="."]
+position = Vector2(170, -300)
+
+[node name="ArsonistSketch1" type="Sprite2D" parent="."]
+position = Vector2(8, -137)
+texture = ExtResource("1_3t42d")

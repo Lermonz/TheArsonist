@@ -1,0 +1,55 @@
+using MegaCrit.Sts2.Core.Commands;
+using MegaCrit.Sts2.Core.Entities.Cards;
+using MegaCrit.Sts2.Core.Entities.Creatures;
+using MegaCrit.Sts2.Core.GameActions.Multiplayer;
+using MegaCrit.Sts2.Core.HoverTips;
+using MegaCrit.Sts2.Core.Localization.DynamicVars;
+using MegaCrit.Sts2.Core.Models;
+using MegaCrit.Sts2.Core.Models.Cards;
+using MegaCrit.Sts2.Core.ValueProps;
+using ModArsonist.ModArsonistCode.Cards;
+using ModArsonist.ModArsonistCode.Powers;
+
+namespace ModArsonist.ModArsonistCode.Cards.Rare;
+
+public class Flamethrower() : ModArsonistCard(2,
+    CardType.Attack, CardRarity.Rare,
+    TargetType.AllEnemies)
+{
+    protected override IEnumerable<DynamicVar> CanonicalVars => [
+        new DamageVar(20, ValueProp.Move),
+        new PowerVar<FlamingPower>(4)
+    ];
+    
+    protected override IEnumerable<IHoverTip> ExtraHoverTips => [
+        HoverTipFactory.FromPower<FlamingPower>(),
+        HoverTipFactory.FromCard<Burn>()
+    ];
+
+    protected override async Task OnPlay(
+        PlayerChoiceContext choiceContext,
+        CardPlay play)
+    {
+        await DamageCmd.Attack(DynamicVars.Damage.BaseValue)
+            .FromCard(this, play)
+            .TargetingAllOpponents(CombatState!)
+            .WithHitFx("vfx/vfx_attack_slash")
+            .Execute(choiceContext);
+        await PowerCmd.Apply<FlamingPower>(
+            choiceContext,
+            this.CombatState?.HittableEnemies,
+            DynamicVars[nameof(FlamingPower)].BaseValue,
+            Owner.Creature,
+            this);
+        for (int i = 0; i < 3; i++)
+        {
+            await CardPileCmd.AddGeneratedCardToCombat((CardModel)this.CombatState.CreateCard<Burn>(this.Owner), PileType.Hand, this.Owner);
+        }
+    }
+
+    protected override void OnUpgrade()
+    {
+        this.DynamicVars.Damage.UpgradeValueBy(4);
+        this.DynamicVars[nameof(FlamingPower)].UpgradeValueBy(1);
+    }
+}

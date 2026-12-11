@@ -1,0 +1,61 @@
+using MegaCrit.Sts2.Core.Combat;
+using MegaCrit.Sts2.Core.Commands;
+using MegaCrit.Sts2.Core.Entities.Cards;
+using MegaCrit.Sts2.Core.Entities.Creatures;
+using MegaCrit.Sts2.Core.Entities.Powers;
+using MegaCrit.Sts2.Core.GameActions.Multiplayer;
+using MegaCrit.Sts2.Core.Models;
+using MegaCrit.Sts2.Core.Nodes.Cards;
+using MegaCrit.Sts2.Core.TestSupport;
+using ModArsonist.ModArsonistCode.Powers;
+
+namespace ModArsonist.ModArsonistCode.Powers;
+
+public class TemporaryConfusedPower() : ModArsonistPower
+{
+    public override PowerType Type =>
+        PowerType.Debuff;
+
+    public override PowerStackType StackType =>
+        PowerStackType.Counter;
+    
+    public int _testEnergyCostOverride = -1;
+
+    public override async Task AfterApplied(Creature? applier, CardModel? cardSource)
+    {
+        foreach (CardModel card in PileType.Hand.GetPile(this.Owner.Player).Cards.Where<CardModel>((Func<CardModel, bool>) (c => !c.EnergyCost.CostsX)))
+        {
+            if (card.EnergyCost.GetWithModifiers(CostModifiers.None) >= 0)
+            {
+                card.EnergyCost.SetThisTurnOrUntilPlayed(this.NextEnergyCost());
+                NCard.FindOnTable(card)?.PlayRandomizeCostAnim();
+            }
+        }
+    }
+    
+    public override async Task AfterSideTurnEnd(
+        PlayerChoiceContext choiceContext,
+        CombatSide side,
+        IEnumerable<Creature> participants)
+    {
+        if (!participants.Contains<Creature>(this.Owner))
+            return;
+        await PowerCmd.Remove((PowerModel) this);
+    }
+    
+    public int NextEnergyCost()
+    {
+        return this.TestEnergyCostOverride >= 0 ? this.TestEnergyCostOverride : this.Owner.Player.RunState.Rng.CombatEnergyCosts.NextInt(4);
+    }
+    
+    public int TestEnergyCostOverride
+    {
+        get => this._testEnergyCostOverride;
+        set
+        {
+            TestMode.AssertOn();
+            this.AssertMutable();
+            this._testEnergyCostOverride = value;
+        }
+    }
+}
