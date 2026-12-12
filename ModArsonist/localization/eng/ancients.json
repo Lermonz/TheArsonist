@@ -1,6 +1,14 @@
 {
-  "THE_ARCHITECT.talk.MODARSONIST-MOD_ARSONIST.0-0r.char": "I am angry at the architect",
+  "THE_ARCHITECT.talk.MODARSONIST-MOD_ARSONIST.0-0r.char": "I'm so much better than you! Entitled prick!",
   "THE_ARCHITECT.talk.MODARSONIST-MOD_ARSONIST.0-0r.next": "Continue",
-  "THE_ARCHITECT.talk.MODARSONIST-MOD_ARSONIST.0-1r.ancient": "You die",
+  "THE_ARCHITECT.talk.MODARSONIST-MOD_ARSONIST.0-1r.ancient": "Is that so?",
+  "THE_ARCHITECT.talk.MODARSONIST-MOD_ARSONIST.0-1r.next": "Insult",
+  "THE_ARCHITECT.talk.MODARSONIST-MOD_ARSONIST.0-2r.char": "You're a fraud and you know it!!",
+  "THE_ARCHITECT.talk.MODARSONIST-MOD_ARSONIST.1-0r.ancient": "Why do you lie to yourself?",
+  "THE_ARCHITECT.talk.MODARSONIST-MOD_ARSONIST.1-0r.next": "Insult",
+  "THE_ARCHITECT.talk.MODARSONIST-MOD_ARSONIST.1-1r.char": "Gotta take you down a peg, pompous jerk.",
+  "THE_ARCHITECT.talk.MODARSONIST-MOD_ARSONIST.2-0r.char": "[jitter]GRAHH!![/jitter]\nBlow up and die bitch!",
+  "THE_ARCHITECT.talk.MODARSONIST-MOD_ARSONIST.2-0r.next": "Continue",
+  "THE_ARCHITECT.talk.MODARSONIST-MOD_ARSONIST.2-1r.ancient": "No thanks",
   "THE_ARCHITECT.talk.MODARSONIST-MOD_ARSONIST.0-attack": "Both"
 }
