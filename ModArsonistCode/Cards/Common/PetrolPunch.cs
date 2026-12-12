@@ -19,7 +19,7 @@ public class PetrolPunch() : ModArsonistCard(1,
     TargetType.AnyEnemy)
 {
     protected override IEnumerable<DynamicVar> CanonicalVars => [
-        new DamageVar(8, ValueProp.Move),
+        new DamageVar(9, ValueProp.Move),
         new PowerVar<DousePower>(2)
     ];
 
@@ -43,6 +43,6 @@ public class PetrolPunch() : ModArsonistCard(1,
 
     protected override void OnUpgrade()
     {
-        DynamicVars.Damage.UpgradeValueBy(3);
+        DynamicVars.Damage.UpgradeValueBy(2);
     }
 }

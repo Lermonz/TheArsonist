@@ -61,9 +61,11 @@ public class ModArsonist : PlaceholderCharacterModel
     }
 
     public override string CustomIconTexturePath => "arsonist_char_icon.png".CharacterUiPath();
-    public override string CustomCharacterSelectIconPath => "char_select_char_name.png".CharacterUiPath();
+    public override string CustomCharacterSelectIconPath => "char_name_select_arsonist.png".CharacterUiPath();
     public override string CustomCharacterSelectLockedIconPath => "char_select_char_name_locked.png".CharacterUiPath();
     public override string CustomMapMarkerPath => "arsonist_map_icon.png".CharacterUiPath();
+    
+    public override string CustomCharacterSelectBg => "res://ModArsonist/scenes/arsonist_char_select_bg.tscn";
     
     public override NCreatureVisuals? CreateCustomVisuals()
     {

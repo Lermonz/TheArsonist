@@ -1,0 +1,23 @@
+[gd_scene load_steps=3 format=3 uid="uid://b1loxxe3qjyx"]
+
+[ext_resource type="Texture2D" uid="uid://u1nqm08osmk5" path="res://ModArsonist/images/charui/char_select_bg.png" id="1_bxtxy"]
+[ext_resource type="Texture2D" uid="uid://caj3i8io0xv7m" path="res://ModArsonist/character/arsonist_sketch1.png" id="2_ox6fy"]
+
+[node name="arsonist_char_select_bg" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="CharSelectBg" type="Sprite2D" parent="."]
+position = Vector2(1350, 723)
+scale = Vector2(1.7, 1.7)
+texture = ExtResource("1_bxtxy")
+
+[node name="ArsonistSketch1" type="Sprite2D" parent="."]
+position = Vector2(1660.585, 938)
+scale = Vector2(5, 5)
+texture = ExtResource("2_ox6fy")
+flip_h = true
