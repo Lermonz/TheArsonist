@@ -28,7 +28,7 @@ public class DubiousFlask() : ModArsonistRelic
         get
         {
             return !IsActivating
-                ? DouseAppliedThisTurn % DynamicVars.Cards.IntValue
+                ? DouseApplied % DynamicVars.Cards.IntValue
                 : DynamicVars.Cards.IntValue;
         }
     }
@@ -39,7 +39,7 @@ public class DubiousFlask() : ModArsonistRelic
     ];
     
     public bool _isActivating;
-    public int _douseAppliedThisTurn;
+    public int _douseApplied;
     
     public bool IsActivating
     {
@@ -52,13 +52,13 @@ public class DubiousFlask() : ModArsonistRelic
         }
     }
 
-    public int DouseAppliedThisTurn
+    public int DouseApplied
     {
-        get => _douseAppliedThisTurn;
+        get => _douseApplied;
         set
         {
             AssertMutable();
-            _douseAppliedThisTurn = value;
+            _douseApplied = value;
             UpdateDisplay();
         }
     }
@@ -72,49 +72,42 @@ public class DubiousFlask() : ModArsonistRelic
         else
         {
             int intValue = DynamicVars.Cards.IntValue;
-            Status = DouseAppliedThisTurn % intValue == intValue - 1 ? RelicStatus.Active : RelicStatus.Normal;
+            Status = DouseApplied % intValue == intValue - 1 ? RelicStatus.Active : RelicStatus.Normal;
         }
         InvokeDisplayAmountChanged();
     }
 
-    public override Task BeforeSideTurnStart(
-        PlayerChoiceContext choiceContext,
-        CombatSide side,
-        IReadOnlyList<Creature> participants,
-        ICombatState combatState)
-    {
-        if (!participants.Contains<Creature>(this.Owner.Creature))
-            return Task.CompletedTask;
-        this.DouseAppliedThisTurn = 0;
-        this.Status = RelicStatus.Normal;
-        return Task.CompletedTask;
-    }
+    // public override Task BeforeSideTurnStart(
+    //     PlayerChoiceContext choiceContext,
+    //     CombatSide side,
+    //     IReadOnlyList<Creature> participants,
+    //     ICombatState combatState)
+    // {
+    //     if (!participants.Contains(Owner.Creature))
+    //         return Task.CompletedTask;
+    //     DouseApplied = 0;
+    //     Status = RelicStatus.Normal;
+    //     return Task.CompletedTask;
+    // }
     
     public override async Task AfterPowerAmountChanged(PlayerChoiceContext choiceContext, PowerModel power,
         decimal amount, Creature? applier, CardModel? cardSource)
     {
-        if (power is not DousePower || amount == 0 || applier != this.Owner.Creature || !CombatManager.Instance.IsInProgress)
+        if (power is not DousePower || amount == 0 || applier != Owner.Creature || !CombatManager.Instance.IsInProgress)
             return;
-        this.DouseAppliedThisTurn++;
-        if (this.DouseAppliedThisTurn % this.DynamicVars.Cards.IntValue != 0)
+        DouseApplied++;
+        if (DouseApplied % DynamicVars.Cards.IntValue != 0)
             return;
-        TaskHelper.RunSafely(this.DoActivateVisuals());
-        await CardPileCmd.Draw(choiceContext,
-            this.DynamicVars["CardDraw"].BaseValue,
-            this.Owner);
+        TaskHelper.RunSafely(DoActivateVisuals());
+        await CardPileCmd.Draw(choiceContext, DynamicVars["CardDraw"].BaseValue, Owner);
+        DouseApplied -= DynamicVars.Cards.IntValue;
     }
 
     public async Task DoActivateVisuals()
     {
-        this.IsActivating = true;
-        this.Flash();
+        IsActivating = true;
+        Flash();
         await Cmd.Wait(1f);
-        this.IsActivating = false;
-    }
-
-    public override Task AfterCombatEnd(CombatRoom _)
-    {
-        this.IsActivating = false;
-        return Task.CompletedTask;
+        IsActivating = false;
     }
 }

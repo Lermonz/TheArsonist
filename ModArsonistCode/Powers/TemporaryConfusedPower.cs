@@ -17,11 +17,9 @@ namespace ModArsonist.ModArsonistCode.Powers;
 
 public class TemporaryConfusedPower() : ModArsonistPower
 {
-    public override PowerType Type =>
-        PowerType.Debuff;
+    public override PowerType Type => PowerType.Debuff;
 
-    public override PowerStackType StackType =>
-        PowerStackType.Counter;
+    public override PowerStackType StackType => PowerStackType.Counter;
     
     public int _testEnergyCostOverride = -1;
 
@@ -37,6 +35,19 @@ public class TemporaryConfusedPower() : ModArsonistPower
         }
     }
     
+    public override Task AfterCardDrawn(
+        PlayerChoiceContext choiceContext,
+        CardModel card,
+        bool fromHandDraw)
+    {
+        if (card.Owner != Owner.Player || card.EnergyCost.Canonical < 0)
+            return Task.CompletedTask;
+        int cost = NextEnergyCost();
+        card.EnergyCost.SetThisCombat(cost);
+        NCard.FindOnTable(card)?.PlayRandomizeCostAnim();
+        return Task.CompletedTask;
+    }
+    
     public override async Task AfterSideTurnEnd(
         PlayerChoiceContext choiceContext,
         CombatSide side,
@@ -44,7 +55,7 @@ public class TemporaryConfusedPower() : ModArsonistPower
     {
         if (!participants.Contains(Owner))
             return;
-        await PowerCmd.Remove(this);
+        await PowerCmd.Decrement(this);
     }
     
     public int NextEnergyCost()

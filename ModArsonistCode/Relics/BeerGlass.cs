@@ -23,7 +23,7 @@ public class BeerGlass() : ModArsonistRelic
         RelicRarity.Uncommon;
 
     protected override IEnumerable<DynamicVar> CanonicalVars => [
-        new PowerVar<DousePower>(3)
+        new PowerVar<DousePower>(6)
     ];
     
     private bool _usedThisTurn = false;

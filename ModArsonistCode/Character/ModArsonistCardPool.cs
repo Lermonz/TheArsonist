@@ -8,7 +8,7 @@ public class ModArsonistCardPool : CustomCardPoolModel
 {
     public override string Title => ModArsonist.CharacterId; //This is not a display name.
 
-    public override string BigEnergyIconPath => "charui/arsonist_energy_big2.png".ImagePath();
+    public override string BigEnergyIconPath => "charui/arsonist_energy_big.png".ImagePath();
     public override string TextEnergyIconPath => "charui/arsonist_energy.png".ImagePath();
 
 

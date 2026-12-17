@@ -20,6 +20,11 @@ public class Hallucinations() : ModArsonistCard(0,
         new CardsVar(3),
         new PowerVar<TemporaryConfusedPower>(1)
     ];
+    
+    public override IEnumerable<CardKeyword> CanonicalKeywords =>
+    [
+        CardKeyword.Exhaust
+    ];
 
     protected override async Task OnPlay(
         PlayerChoiceContext choiceContext,
@@ -33,8 +38,6 @@ public class Hallucinations() : ModArsonistCard(0,
             Owner.Creature,
             this);
     }
-    
-    
 
     protected override void OnUpgrade()
     {

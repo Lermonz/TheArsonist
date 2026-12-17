@@ -14,7 +14,7 @@ public class AutoFuse() : ModArsonistCard(1,
     TargetType.Self)
 {
     protected override IEnumerable<DynamicVar> CanonicalVars => [
-        new PowerVar<AutoFusePower>(12)
+        new PowerVar<AutoFusePower>(15)
     ];
 
     protected override async Task OnPlay(
@@ -31,6 +31,6 @@ public class AutoFuse() : ModArsonistCard(1,
 
     protected override void OnUpgrade()
     {
-        DynamicVars[nameof(AutoFusePower)].UpgradeValueBy(-3);
+        DynamicVars[nameof(AutoFusePower)].UpgradeValueBy(-5);
     }
 }

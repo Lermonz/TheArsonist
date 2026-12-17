@@ -22,8 +22,8 @@ public class Boil() : ModArsonistCard(2,
 {
     public override bool GainsBlock => true;
     protected override IEnumerable<DynamicVar> CanonicalVars => [
-        new BlockVar(14, ValueProp.Move),
-        new PowerVar<DousePower>(11),
+        new BlockVar(12, ValueProp.Move),
+        new PowerVar<DousePower>(10),
         new CardsVar(1)
     ];
     
@@ -46,7 +46,7 @@ public class Boil() : ModArsonistCard(2,
 
     protected override void OnUpgrade()
     {
-        DynamicVars.Block.UpgradeValueBy(2);
-        DynamicVars[nameof(DousePower)].UpgradeValueBy(2);
+        DynamicVars.Block.UpgradeValueBy(3);
+        DynamicVars[nameof(DousePower)].UpgradeValueBy(3);
     }
 }

@@ -108,5 +108,8 @@
   "MODARSONIST-POWDER_KEG_POWER.title": "Powder Keg",
   "MODARSONIST-HAZARDOUS_INVENTORY_POWER.description": "Whenever you play a card from your [gold]Draw Pile[/gold], play it again and [gold]Exhaust[/gold] it.",
   "MODARSONIST-HAZARDOUS_INVENTORY_POWER.smartDescription": "Whenever you play a card from your [gold]Draw Pile[/gold], play it [blue]{Amount}[/blue] additional {Amount:plural:time|times} and [gold]Exhaust[/gold] it.",
-  "MODARSONIST-HAZARDOUS_INVENTORY_POWER.title": "Hazardous Inventory"
+  "MODARSONIST-HAZARDOUS_INVENTORY_POWER.title": "Hazardous Inventory",
+  "MODARSONIST-SLUG_EM_POWER.description": "The next [gold]Bomb card[/gold] you play costs [blue]0[/blue].",
+  "MODARSONIST-SLUG_EM_POWER.smartDescription": "The next [blue]{Amount}[/blue] [gold]Bomb[/gold] {Amount:plural:card|cards} you play {Amount:plural:costs|cost} [blue]0[/blue].",
+  "MODARSONIST-SLUG_EM_POWER.title": "Slug 'Em"
 }

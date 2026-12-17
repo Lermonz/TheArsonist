@@ -17,7 +17,7 @@ using ModArsonist.ModArsonistCode.Powers;
 
 namespace ModArsonist.ModArsonistCode.Cards.Uncommon;
 
-public class GasMask() : ModArsonistCard(1,
+public class AirFilter() : ModArsonistCard(1,
     CardType.Skill, CardRarity.Uncommon,
     TargetType.Self)
 {

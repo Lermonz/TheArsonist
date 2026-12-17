@@ -11,7 +11,7 @@ using ModArsonist.ModArsonistCode.Powers;
 
 namespace ModArsonist.ModArsonistCode.Cards.Rare;
 
-public class Engulf() : ModArsonistCard(2,
+public class Engulf() : ModArsonistCard(3,
     CardType.Skill, CardRarity.Rare,
     TargetType.AllEnemies)
 {

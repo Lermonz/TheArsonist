@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://d2oof88adwyjr"
-path="res://.godot/imported/remote_detonation.png-4517fda85f7f8099b05bbf36ca9798a5.ctex"
+uid="uid://dw03ucn3xngxi"
+path="res://.godot/imported/weak_next_turn_power.png-1c3b05f9e1b3051c5205962e21b541c5.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://ModArsonist/images/card_portraits/big/remote_detonation.png"
-dest_files=["res://.godot/imported/remote_detonation.png-4517fda85f7f8099b05bbf36ca9798a5.ctex"]
+source_file="res://ModArsonist/images/powers/weak_next_turn_power.png"
+dest_files=["res://.godot/imported/weak_next_turn_power.png-1c3b05f9e1b3051c5205962e21b541c5.ctex"]
 
 [params]
 

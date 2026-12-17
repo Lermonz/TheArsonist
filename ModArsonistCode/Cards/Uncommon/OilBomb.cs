@@ -8,18 +8,19 @@ using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.Powers;
+using MegaCrit.Sts2.Core.ValueProps;
 using ModArsonist.ModArsonistCode.Cards;
 using ModArsonist.ModArsonistCode.Powers;
 
 namespace ModArsonist.ModArsonistCode.Cards.Uncommon;
 
-public class OilBomb() : ModArsonistCard(1,
-    CardType.Skill, CardRarity.Uncommon,
+public class OilBomb() : ModArsonistCard(2,
+    CardType.Attack, CardRarity.Uncommon,
     TargetType.AllEnemies)
 {
     protected override IEnumerable<DynamicVar> CanonicalVars => [
-        new PowerVar<DousePower>(8),
-        new PowerVar<WeakPower>(1)
+        new DamageVar(6, ValueProp.Move),
+        new PowerVar<DousePower>(10)
     ];
     
     protected override HashSet<CardTag> CanonicalTags
@@ -28,30 +29,35 @@ public class OilBomb() : ModArsonistCard(1,
     }
     
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [
-        HoverTipFactory.FromPower<DousePower>(),
-        HoverTipFactory.FromPower<WeakPower>()
+        HoverTipFactory.FromPower<DousePower>()
     ];
 
     protected override async Task OnPlay(
         PlayerChoiceContext choiceContext,
         CardPlay play)
     {
+        await DamageCmd.Attack(DynamicVars.Damage.BaseValue)
+            .FromCard(this, play)
+            .TargetingAllOpponents(CombatState!)
+            .WithHitFx("vfx/vfx_attack_slash")
+            .Execute(choiceContext);
         await PowerCmd.Apply<DousePower>(
             choiceContext,
             CombatState?.HittableEnemies,
             DynamicVars[nameof(DousePower)].BaseValue,
             Owner.Creature,
             this);
-        await PowerCmd.Apply<WeakPower>(
-            choiceContext,
-            CombatState?.HittableEnemies,
-            DynamicVars[nameof(WeakPower)].BaseValue,
-            Owner.Creature,
-            this);
+        // await PowerCmd.Apply<WeakPower>(
+        //     choiceContext,
+        //     CombatState?.HittableEnemies,
+        //     DynamicVars[nameof(WeakPower)].BaseValue,
+        //     Owner.Creature,
+        //     this);
     }
 
     protected override void OnUpgrade()
     {
-        DynamicVars[nameof(DousePower)].UpgradeValueBy(4);
+        DynamicVars.Damage.UpgradeValueBy(2);
+        DynamicVars[nameof(DousePower)].UpgradeValueBy(2);
     }
 }

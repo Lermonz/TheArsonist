@@ -30,18 +30,15 @@ public class Lob() : ModArsonistCard(1,
         CardPlay play)
     {
         await CreatureCmd.GainBlock(Owner.Creature, DynamicVars.Block, play);
+        if (PileType.Draw.GetPile(Owner).Cards.Count() < 1)
+        {
+            await CardPileCmd.Shuffle(choiceContext, Owner);
+        }
         IEnumerable<CardModel> cards = PileType.Draw.GetPile(Owner).Cards
             .Where((Func<CardModel, bool>)(c =>
                 c.Type == CardType.Attack && !c.Keywords.Contains(CardKeyword.Unplayable))).ToList()
             .StableShuffle(Owner.RunState.Rng.Shuffle).Take(DynamicVars.Cards.IntValue);
-        if (cards.Count() < 1)
-        {
-            await CardPileCmd.Shuffle(choiceContext, Owner);
-            cards = PileType.Draw.GetPile(Owner).Cards
-                .Where((Func<CardModel, bool>)(c =>
-                    c.Type == CardType.Attack && !c.Keywords.Contains(CardKeyword.Unplayable))).ToList()
-                .StableShuffle(Owner.RunState.Rng.Shuffle).Take(DynamicVars.Cards.IntValue);
-        }
+        
         foreach (CardModel card in cards)
         {
             

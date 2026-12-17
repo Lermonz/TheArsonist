@@ -16,7 +16,7 @@ using ModArsonist.ModArsonistCode.Relics;
 
 namespace ModArsonist.ModArsonistCode.Relics;
 
-public class FiveAces() : ModArsonistRelic
+public class HeadlessCoin() : ModArsonistRelic
 {
     public override RelicRarity Rarity =>
         RelicRarity.Shop;
@@ -25,15 +25,16 @@ public class FiveAces() : ModArsonistRelic
     
     public override int DisplayAmount
     {
-        get => !IsActivating ? DrawPilePlayed : DynamicVars.Cards.IntValue;
+        get => !IsActivating ? PlayedFromHand : DynamicVars["CardThreshold"].IntValue;
     }
     
     protected override IEnumerable<DynamicVar> CanonicalVars => [
-        new CardsVar(5)
+        new CardsVar("CardThreshold", 10),
+        new CardsVar("FromDraw", 1)
     ];
     
     public bool _isActivating;
-    public int _drawPilePlayed;
+    public int _playedFromHand;
     
     public bool IsActivating
     {
@@ -47,45 +48,46 @@ public class FiveAces() : ModArsonistRelic
     }
 
     [SavedProperty]
-    public int DrawPilePlayed
+    public int PlayedFromHand
     {
-        get => _drawPilePlayed;
+        get => _playedFromHand;
         set
         {
             AssertMutable();
-            if (_drawPilePlayed == value)
+            if (_playedFromHand == value)
                 return;
-            _drawPilePlayed = value;
+            _playedFromHand = value;
             UpdateDisplay();
         }
     }
     
-    public int DrawPileThreshold => DynamicVars.Cards.IntValue;
+    public int PlayThreshold => DynamicVars["CardThreshold"].IntValue;
 
     public void UpdateDisplay()
     {
         if (IsActivating)
             Status = RelicStatus.Normal;
         else
-            Status = DrawPilePlayed == DrawPileThreshold - 1 ? RelicStatus.Active : RelicStatus.Normal;
+            Status = PlayedFromHand == PlayThreshold - 1 ? RelicStatus.Active : RelicStatus.Normal;
         InvokeDisplayAmountChanged();
     }
 
     public override async Task AfterCardChangedPiles(CardModel card, PileType oldPileType, AbstractModel? clonedBy)
     {
-        if (card.Owner != Owner || oldPileType != PileType.Draw || card.Pile.Type != PileType.Play)
+        if (card.Owner != Owner || oldPileType != PileType.Hand || card.Pile.Type != PileType.Play)
             return;
-        DrawPilePlayed++;
-        if (DrawPilePlayed < DrawPileThreshold)
-            return;
-        TaskHelper.RunSafely(DoActivateVisuals());
-        Rng combatCardSelection = Owner.RunState.Rng.CombatCardSelection;
-        IReadOnlyList<CardModel> cards = PileType.Hand.GetPile(Owner).Cards;
-        List<CardModel> list = cards.Where((Func<CardModel, bool>) (c => c.EnergyCost.GetWithModifiers(CostModifiers.None) > 0 || c.BaseStarCost > 0)).ToList();
-        (((combatCardSelection.NextItem(list.Where((Func<CardModel, bool>) (c => c.CostsEnergyOrStars(true)))) ?? combatCardSelection.NextItem(cards.Where((Func<CardModel, bool>) (c => c.CostsEnergyOrStars(true))))) ?? combatCardSelection.NextItem(list)) ?? combatCardSelection.NextItem(cards))?.SetToFreeThisTurn();
-        DrawPilePlayed -= DrawPileThreshold;
+        PlayedFromHand++;
     }
 
+    public override async Task AfterCardPlayedLate(PlayerChoiceContext choiceContext, CardPlay cardPlay)
+    {
+        if (PlayedFromHand < PlayThreshold)
+            return;
+        PlayedFromHand -= PlayThreshold;
+        TaskHelper.RunSafely(DoActivateVisuals());
+        await CardPileCmd.AutoPlayFromDrawPile(choiceContext, Owner, DynamicVars["FromDraw"].IntValue, CardPilePosition.Top, false);
+    }
+    
     public async Task DoActivateVisuals()
     {
         IsActivating = true;

@@ -14,33 +14,22 @@ using ModArsonist.ModArsonistCode.Powers;
 namespace ModArsonist.ModArsonistCode.Cards.Common;
 
 public class ThrowGlass() : ModArsonistCard(0,
-    CardType.Attack, CardRarity.Common,
+    CardType.Skill, CardRarity.Common,
     TargetType.AnyEnemy)
 {
     protected override IEnumerable<DynamicVar> CanonicalVars => [
-        new DamageVar(4, ValueProp.Move),
-        new PowerVar<DousePower>(4)
+        new PowerVar<DousePower>(6)
     ];
     
     protected override IEnumerable<IHoverTip> ExtraHoverTips =>
     [
         HoverTipFactory.FromPower<DousePower>()
     ];
-    
-    public override IEnumerable<CardKeyword> CanonicalKeywords =>
-    [
-        CardKeyword.Exhaust
-    ];
 
     protected override async Task OnPlay(
         PlayerChoiceContext choiceContext,
         CardPlay play)
     {
-        await DamageCmd.Attack(DynamicVars.Damage.BaseValue)
-            .FromCard(this, play)
-            .Targeting(play.Target!)
-            .WithHitFx("vfx/vfx_attack_slash")
-            .Execute(choiceContext);
         await PowerCmd.Apply<DousePower>(
             choiceContext,
             play.Target!,

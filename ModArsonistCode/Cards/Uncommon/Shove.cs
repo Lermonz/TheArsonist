@@ -18,8 +18,8 @@ public class Shove() : ModArsonistCard(0,
     TargetType.AnyEnemy)
 {
     protected override IEnumerable<DynamicVar> CanonicalVars => [
-        new CalculationBaseVar(5),
-        new ExtraDamageVar(3),
+        new CalculationBaseVar(8),
+        new ExtraDamageVar(4),
         //new CalculatedDamageVar(ValueProp.Move).WithMultiplier(((Func<CardModel, Creature, Decimal>) ((card, target) => (Decimal) card.CombatState?.HittableEnemies.Count!))!)
         new CalculatedDamageVar(ValueProp.Move).WithMultiplier((CardModel card, Creature? target) => card.Owner.Creature?.Powers.Count(ShouldCountPower) ?? 0)!
     ];
@@ -37,7 +37,6 @@ public class Shove() : ModArsonistCard(0,
 
     protected override void OnUpgrade()
     {
-        DynamicVars.CalculationBase.UpgradeValueBy(1);
         DynamicVars.ExtraDamage.UpgradeValueBy(1);
     }
     

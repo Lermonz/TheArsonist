@@ -48,7 +48,7 @@ public class FragBomb() : ModArsonistCard(1,
     
     public override bool HasTurnEndInHandEffect => DynamicVars["Countdown"].BaseValue < 1;
     
-    protected override bool ShouldGlowRedInternal => DynamicVars["Countdown"].BaseValue < 1;
+    protected override bool ShouldGlowRedInternal => DynamicVars["Countdown"].BaseValue <= 1;
 
     public override async Task BeforeSideTurnEnd(
         PlayerChoiceContext choiceContext, 

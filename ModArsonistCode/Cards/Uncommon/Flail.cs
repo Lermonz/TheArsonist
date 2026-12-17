@@ -36,7 +36,7 @@ public sealed class Flail() : ModArsonistCard(1, CardType.Attack, CardRarity.Unc
 
     protected override void OnUpgrade()
     {
-        DynamicVars.Damage.UpgradeValueBy(3);
+        DynamicVars.Damage.UpgradeValueBy(2);
     }
     
     public async Task AfterFerment(PlayerChoiceContext choiceContext, CardModel card, Player player)

@@ -15,7 +15,7 @@ public class Stagger() : ModArsonistCard(1,
     TargetType.AnyEnemy)
 {
     protected override IEnumerable<DynamicVar> CanonicalVars => [
-        new DamageVar(10, ValueProp.Move),
+        new DamageVar(9, ValueProp.Move),
         new PowerVar<StaggerPower>(1)
     ];
 

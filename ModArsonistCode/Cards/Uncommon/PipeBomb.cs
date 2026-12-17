@@ -11,14 +11,14 @@ using ModArsonist.ModArsonistCode.Powers;
 
 namespace ModArsonist.ModArsonistCode.Cards.Uncommon;
 
-public class PipeBomb() : ModArsonistCard(1,
+public class PipeBomb() : ModArsonistCard(2,
     CardType.Attack, CardRarity.Uncommon,
     TargetType.AllEnemies)
 {
     protected override IEnumerable<DynamicVar> CanonicalVars => [
-        new DamageVar(15, ValueProp.Move),
+        new DamageVar(18, ValueProp.Move),
         new DynamicVar("Turns", 2),
-        new DynamicVar("BombDamage", 10)
+        new DynamicVar("BombDamage", 6)
     ];
     
     protected override HashSet<CardTag> CanonicalTags
@@ -45,6 +45,6 @@ public class PipeBomb() : ModArsonistCard(1,
 
     protected override void OnUpgrade()
     {
-        DynamicVars.Damage.UpgradeValueBy(5);
+        DynamicVars.Damage.UpgradeValueBy(6);
     }
 }

@@ -64,7 +64,9 @@ public class ModArsonist : PlaceholderCharacterModel
     public override string CustomCharacterSelectIconPath => "char_name_select_arsonist.png".CharacterUiPath();
     public override string CustomCharacterSelectLockedIconPath => "char_select_char_name_locked.png".CharacterUiPath();
     public override string CustomMapMarkerPath => "arsonist_map_icon.png".CharacterUiPath();
-    
+    public override string CustomEnergyCounterPath => "res://ModArsonist/scenes/arsonist_energy_counter.tscn";
+    public override Color EnergyLabelOutlineColor => new Color("#4b2818");
+
     public override string CustomCharacterSelectBg => "res://ModArsonist/scenes/arsonist_char_select_bg.tscn";
     
     public override NCreatureVisuals? CreateCustomVisuals()

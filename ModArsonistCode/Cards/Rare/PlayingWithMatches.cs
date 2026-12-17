@@ -23,8 +23,7 @@ public class PlayingWithMatches() : ModArsonistCard(1,
     
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [
         HoverTipFactory.FromPower<FlamingPower>(),
-        HoverTipFactory.FromPower<IgnitePower>(),
-        HoverTipFactory.FromCard<Burn>()
+        HoverTipFactory.FromPower<IgnitePower>()
     ];
     
     public override IEnumerable<CardKeyword> CanonicalKeywords =>
@@ -45,7 +44,6 @@ public class PlayingWithMatches() : ModArsonistCard(1,
         for (int i = 0; i < igniteAmount; ++i)
         {
             await ArsonistCmd.Ignite(choiceContext, Owner);
-            await CardPileCmd.AddGeneratedCardToCombat(CombatState.CreateCard<Burn>(Owner), PileType.Hand, Owner);
             if (i != igniteAmount - 1)
                 await Cmd.CustomScaledWait(0.15f, 0.25f);
         }

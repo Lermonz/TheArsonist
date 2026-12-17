@@ -14,7 +14,7 @@ public class TakeCover() : ModArsonistCard(1,
     TargetType.Self)
 {
     protected override IEnumerable<DynamicVar> CanonicalVars => [
-        new PowerVar<TakeCoverPower>(6)
+        new PowerVar<TakeCoverPower>(3)
     ];
 
     protected override async Task OnPlay(
@@ -31,6 +31,6 @@ public class TakeCover() : ModArsonistCard(1,
 
     protected override void OnUpgrade()
     {
-        DynamicVars[nameof(TakeCoverPower)].UpgradeValueBy(3);
+        DynamicVars[nameof(TakeCoverPower)].UpgradeValueBy(1);
     }
 }

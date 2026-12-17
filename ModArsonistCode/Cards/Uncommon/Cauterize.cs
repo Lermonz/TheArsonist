@@ -5,26 +5,24 @@ using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
+using MegaCrit.Sts2.Core.Models.Powers;
 using ModArsonist.ModArsonistCode.Cards;
 using ModArsonist.ModArsonistCode.Powers;
 
 namespace ModArsonist.ModArsonistCode.Cards.Uncommon;
 
-public class Cauterize() : ModArsonistCard(1,
+public class Cauterize() : ModArsonistCard(2,
     CardType.Skill, CardRarity.Uncommon,
-    TargetType.AnyEnemy)
+    TargetType.AllEnemies)
 {
     protected override IEnumerable<DynamicVar> CanonicalVars => [
-        new PowerVar<FlamingPower>(6)
+        new PowerVar<FlamingPower>(4),
+        new PowerVar<WeakPower>(1)
     ];
     
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [
-        HoverTipFactory.FromPower<FlamingPower>()
-    ];
-    
-    public override IEnumerable<CardKeyword> CanonicalKeywords =>
-    [
-        CardKeyword.Exhaust
+        HoverTipFactory.FromPower<FlamingPower>(),
+        HoverTipFactory.FromPower<WeakPower>()
     ];
 
     protected override async Task OnPlay(
@@ -33,14 +31,21 @@ public class Cauterize() : ModArsonistCard(1,
     {
         await PowerCmd.Apply<FlamingPower>(
             choiceContext,
-            play.Target!,
+            CombatState?.HittableEnemies,
             DynamicVars[nameof(FlamingPower)].BaseValue,
+            Owner.Creature,
+            this);
+        await PowerCmd.Apply<WeakPower>(
+            choiceContext,
+            CombatState?.HittableEnemies,
+            DynamicVars[nameof(WeakPower)].BaseValue,
             Owner.Creature,
             this);
     }
 
     protected override void OnUpgrade()
     {
-        DynamicVars[nameof(FlamingPower)].UpgradeValueBy(3);
+        DynamicVars[nameof(FlamingPower)].UpgradeValueBy(1);
+        DynamicVars[nameof(WeakPower)].UpgradeValueBy(1);
     }
 }

@@ -10,7 +10,7 @@ using ModArsonist.ModArsonistCode.Powers;
 
 namespace ModArsonist.ModArsonistCode.Cards.Uncommon;
 
-public class PowderKeg() : ModArsonistCard(1,
+public class PowderKeg() : ModArsonistCard(2,
     CardType.Power, CardRarity.Uncommon,
     TargetType.Self)
 {

@@ -15,7 +15,7 @@ public class MixingLiquors() : ModArsonistCard(1,
     TargetType.Self)
 {
     protected override IEnumerable<DynamicVar> CanonicalVars => [
-        new CardsVar(3),
+        new CardsVar(4),
         new PowerVar<WeakPower>(1)
     ];
     

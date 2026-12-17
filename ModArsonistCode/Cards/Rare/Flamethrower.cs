@@ -14,13 +14,13 @@ using ModArsonist.ModArsonistCode.Powers;
 
 namespace ModArsonist.ModArsonistCode.Cards.Rare;
 
-public class Flamethrower() : ModArsonistCard(2,
+public class Flamethrower() : ModArsonistCard(1,
     CardType.Attack, CardRarity.Rare,
     TargetType.AllEnemies)
 {
     protected override IEnumerable<DynamicVar> CanonicalVars => [
-        new DamageVar(20, ValueProp.Move),
-        new PowerVar<FlamingPower>(4)
+        new DamageVar(13, ValueProp.Move),
+        new PowerVar<FlamingPower>(3)
     ];
     
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [
@@ -45,7 +45,7 @@ public class Flamethrower() : ModArsonistCard(2,
             this);
         for (int i = 0; i < 3; i++)
         {
-            await CardPileCmd.AddGeneratedCardToCombat(CombatState.CreateCard<Burn>(Owner), PileType.Hand, Owner);
+            await CardPileCmd.AddGeneratedCardToCombat(CombatState.CreateCard<Burn>(Owner), PileType.Draw, Owner, CardPilePosition.Random);
         }
     }
 

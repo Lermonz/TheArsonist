@@ -12,15 +12,14 @@ using ModArsonist.ModArsonistCode.Powers;
 
 namespace ModArsonist.ModArsonistCode.Cards.Rare;
 
-public class FireCrackerBomb() : ModArsonistCard(1,
+public class FireCrackerBomb() : ModArsonistCard(2,
     CardType.Attack, CardRarity.Rare,
     TargetType.AnyEnemy)
 {
     protected override IEnumerable<DynamicVar> CanonicalVars => [
-        new DamageVar(13, ValueProp.Move),
+        new DamageVar(10, ValueProp.Move),
         new DynamicVar("Turns", 2),
-        new DynamicVar("BombDamage", 13),
-        new CardsVar(2)
+        new DynamicVar("BombDamage", 20)
     ];
     
     protected override HashSet<CardTag> CanonicalTags
@@ -47,7 +46,6 @@ public class FireCrackerBomb() : ModArsonistCard(1,
 
     protected override void OnUpgrade()
     {
-        DynamicVars.Damage.UpgradeValueBy(3);
-        DynamicVars["BombDamage"].UpgradeValueBy(3);
+        DynamicVars["BombDamage"].UpgradeValueBy(5);
     }
 }

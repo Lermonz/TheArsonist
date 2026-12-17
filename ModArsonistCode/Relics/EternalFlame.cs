@@ -34,7 +34,8 @@ public class EternalFlame() : ModArsonistRelic
     {
         foreach (Creature hittableEnemy in Owner.Creature.CombatState.HittableEnemies)
         {
-            if (!participants.Contains(Owner.Creature) || !(Owner.PlayerCombatState.TurnNumber > 1))
+            if (!participants.Contains(Owner.Creature)) return;
+            if (!(Owner.PlayerCombatState.TurnNumber > 1))
             {
                 await PowerCmd.Apply<DousePower>(
                     choiceContext,

@@ -20,7 +20,7 @@ public class MolotovBomb() : ModArsonistCard(2,
     TargetType.AnyEnemy)
 {
     protected override IEnumerable<DynamicVar> CanonicalVars => [
-        new DamageVar(9, ValueProp.Move),
+        new DamageVar(10, ValueProp.Move),
         new PowerVar<FlamingPower>(2)
     ];
     
@@ -66,7 +66,7 @@ public class MolotovBomb() : ModArsonistCard(2,
 
     protected override void OnUpgrade()
     {
-        DynamicVars.Damage.UpgradeValueBy(1);
+        DynamicVars.Damage.UpgradeValueBy(2);
         DynamicVars[nameof(FlamingPower)].UpgradeValueBy(1);
     }
 }

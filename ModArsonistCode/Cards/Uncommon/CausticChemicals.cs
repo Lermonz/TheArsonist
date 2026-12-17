@@ -39,13 +39,13 @@ public class CausticChemicals() : ModArsonistCard(1,
         if (!HasGainedDebuff())
             return;
         await PowerCmd.Apply<WeakPower>(
-            new ThrowingPlayerChoiceContext(),
+            choiceContext,
             CombatState?.HittableEnemies,
             DynamicVars[nameof(WeakPower)].BaseValue,
             Owner.Creature,
             this);
         await PowerCmd.Apply<VulnerablePower>(
-            new ThrowingPlayerChoiceContext(),
+            choiceContext,
             CombatState?.HittableEnemies,
             DynamicVars[nameof(VulnerablePower)].BaseValue,
             Owner.Creature,

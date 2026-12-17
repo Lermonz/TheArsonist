@@ -17,7 +17,7 @@ public class Chug() : ModArsonistCard(0,
     TargetType.Self)
 {
     protected override IEnumerable<DynamicVar> CanonicalVars => [
-        new EnergyVar(2),
+        new EnergyVar(1),
         new CardsVar(2)
     ];
     
