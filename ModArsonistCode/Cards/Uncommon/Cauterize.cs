@@ -16,7 +16,7 @@ public class Cauterize() : ModArsonistCard(2,
     TargetType.AllEnemies)
 {
     protected override IEnumerable<DynamicVar> CanonicalVars => [
-        new PowerVar<FlamingPower>(4),
+        new PowerVar<FlamingPower>(3),
         new PowerVar<WeakPower>(1)
     ];
     

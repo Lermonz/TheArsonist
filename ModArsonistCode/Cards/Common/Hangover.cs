@@ -26,7 +26,7 @@ public class Hangover() : ModArsonistCard(2,
     
     protected override IEnumerable<IHoverTip> ExtraHoverTips =>
     [
-        HoverTipFactory.FromPower<WeakNextTurnPower>()
+        HoverTipFactory.FromPower<WeakPower>()
     ];
 
     protected override async Task OnPlay(

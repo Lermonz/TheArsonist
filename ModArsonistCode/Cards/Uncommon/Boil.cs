@@ -12,6 +12,7 @@ using MegaCrit.Sts2.Core.Models.Cards;
 using MegaCrit.Sts2.Core.Models.Powers;
 using MegaCrit.Sts2.Core.ValueProps;
 using ModArsonist.ModArsonistCode.Cards;
+using ModArsonist.ModArsonistCode.Cards.Status;
 using ModArsonist.ModArsonistCode.Powers;
 
 namespace ModArsonist.ModArsonistCode.Cards.Uncommon;
@@ -29,7 +30,7 @@ public class Boil() : ModArsonistCard(2,
     
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [
         HoverTipFactory.FromPower<DousePower>(),
-        HoverTipFactory.FromCard<Burn>()
+        HoverTipFactory.FromCard<Scorch>()
     ];
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay play)
@@ -41,7 +42,7 @@ public class Boil() : ModArsonistCard(2,
             DynamicVars[nameof(DousePower)].BaseValue,
             Owner.Creature,
             this);
-        await CardPileCmd.AddGeneratedCardToCombat(CombatState.CreateCard<Burn>(Owner), PileType.Hand, Owner);
+        CardCmd.PreviewCardPileAdd(await CardPileCmd.AddGeneratedCardToCombat(CombatState.CreateCard<Scorch>(Owner), PileType.Draw, Owner, CardPilePosition.Random));
     }
 
     protected override void OnUpgrade()

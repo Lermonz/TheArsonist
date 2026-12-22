@@ -10,6 +10,7 @@ using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.Cards;
 using MegaCrit.Sts2.Core.ValueProps;
 using ModArsonist.ModArsonistCode.Cards;
+using ModArsonist.ModArsonistCode.Cards.Status;
 using ModArsonist.ModArsonistCode.Powers;
 
 namespace ModArsonist.ModArsonistCode.Cards.Rare;
@@ -19,13 +20,13 @@ public class Flamethrower() : ModArsonistCard(1,
     TargetType.AllEnemies)
 {
     protected override IEnumerable<DynamicVar> CanonicalVars => [
-        new DamageVar(13, ValueProp.Move),
+        new DamageVar(15, ValueProp.Move),
         new PowerVar<FlamingPower>(3)
     ];
     
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [
         HoverTipFactory.FromPower<FlamingPower>(),
-        HoverTipFactory.FromCard<Burn>()
+        HoverTipFactory.FromCard<Scorch>()
     ];
 
     protected override async Task OnPlay(
@@ -45,13 +46,13 @@ public class Flamethrower() : ModArsonistCard(1,
             this);
         for (int i = 0; i < 3; i++)
         {
-            await CardPileCmd.AddGeneratedCardToCombat(CombatState.CreateCard<Burn>(Owner), PileType.Draw, Owner, CardPilePosition.Random);
+            CardCmd.PreviewCardPileAdd(await CardPileCmd.AddGeneratedCardToCombat(CombatState.CreateCard<Scorch>(Owner), PileType.Draw, Owner, CardPilePosition.Random));
         }
     }
 
     protected override void OnUpgrade()
     {
-        DynamicVars.Damage.UpgradeValueBy(4);
+        DynamicVars.Damage.UpgradeValueBy(5);
         DynamicVars[nameof(FlamingPower)].UpgradeValueBy(1);
     }
 }

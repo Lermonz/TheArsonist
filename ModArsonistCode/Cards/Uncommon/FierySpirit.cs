@@ -8,6 +8,7 @@ using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.Cards;
 using ModArsonist.ModArsonistCode.Cards;
+using ModArsonist.ModArsonistCode.Cards.Status;
 using ModArsonist.ModArsonistCode.Powers;
 
 namespace ModArsonist.ModArsonistCode.Cards.Uncommon;
@@ -22,7 +23,7 @@ public class FierySpirit() : ModArsonistCard(0,
     ];
     
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [
-        HoverTipFactory.FromCard<Burn>()
+        HoverTipFactory.FromCard<Scorch>()
     ];
 
     protected override async Task OnPlay(
@@ -30,7 +31,7 @@ public class FierySpirit() : ModArsonistCard(0,
         CardPlay play)
     {
         await PlayerCmd.GainEnergy(DynamicVars["GainEnergy"].BaseValue, Owner);
-        await CardPileCmd.AddGeneratedCardToCombat(CombatState.CreateCard<Burn>(Owner), PileType.Hand, Owner);
+        CardCmd.PreviewCardPileAdd(await CardPileCmd.AddGeneratedCardToCombat(CombatState.CreateCard<Scorch>(Owner), PileType.Draw, Owner, CardPilePosition.Random));
     }
 
     protected override void OnUpgrade()

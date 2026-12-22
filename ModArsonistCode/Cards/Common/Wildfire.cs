@@ -8,6 +8,7 @@ using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.Cards;
 using ModArsonist.ModArsonistCode.Cards;
+using ModArsonist.ModArsonistCode.Cards.Status;
 using ModArsonist.ModArsonistCode.Powers;
 
 namespace ModArsonist.ModArsonistCode.Cards.Common;
@@ -18,12 +19,12 @@ public class Wildfire() : ModArsonistCard(0,
 {
     //public override TargetType TargetType => !this.IsUpgraded ? TargetType.AnyEnemy : TargetType.AllEnemies;
     protected override IEnumerable<DynamicVar> CanonicalVars => [
-        new PowerVar<FlamingPower>(3)
+        new PowerVar<FlamingPower>(4)
     ];
     
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [
         HoverTipFactory.FromPower<FlamingPower>(),
-        HoverTipFactory.FromCard<Burn>()
+        HoverTipFactory.FromCard<Scorch>()
     ];
 
     protected override async Task OnPlay(
@@ -47,7 +48,7 @@ public class Wildfire() : ModArsonistCard(0,
                 DynamicVars[nameof(FlamingPower)].BaseValue,
                 Owner.Creature,
                 this);
-            await CardPileCmd.AddGeneratedCardToCombat(CombatState.CreateCard<Burn>(Owner), PileType.Hand, Owner);
+            CardCmd.PreviewCardPileAdd(await CardPileCmd.AddGeneratedCardToCombat(CombatState.CreateCard<Scorch>(Owner), PileType.Draw, Owner, CardPilePosition.Random));
             // }
             //CardCmd.PreviewCardPileAdd(await CardPileCmd.AddGeneratedCardToCombat(this.CreateClone(), PileType.Discard, this.Owner), 2.2f);
     }

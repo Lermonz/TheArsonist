@@ -3,8 +3,10 @@ using System.Threading.Tasks;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
+using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Models;
+using MegaCrit.Sts2.Core.Models.Powers;
 using MegaCrit.Sts2.Core.Nodes.Cards;
 using MegaCrit.Sts2.Core.TestSupport;
 using ModArsonist.ModArsonistCode.Cards;
@@ -19,6 +21,11 @@ public class Hallucinations() : ModArsonistCard(0,
     protected override IEnumerable<DynamicVar> CanonicalVars => [
         new CardsVar(3),
         new PowerVar<TemporaryConfusedPower>(1)
+    ];
+    
+    protected override IEnumerable<IHoverTip> ExtraHoverTips =>
+    [
+        HoverTipFactory.FromPower<ConfusedPower>()
     ];
     
     public override IEnumerable<CardKeyword> CanonicalKeywords =>
