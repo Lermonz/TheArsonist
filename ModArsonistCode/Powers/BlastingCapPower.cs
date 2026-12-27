@@ -37,6 +37,6 @@ public class BlastingCapPower() : ModArsonistPower
     {
         if (!participants.Contains(Owner))
             return;
-        await PowerCmd.Decrement(this);
+        await PowerCmd.Remove(this);
     }
 }

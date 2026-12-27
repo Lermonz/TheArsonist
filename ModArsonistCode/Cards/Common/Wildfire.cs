@@ -19,7 +19,7 @@ public class Wildfire() : ModArsonistCard(0,
 {
     //public override TargetType TargetType => !this.IsUpgraded ? TargetType.AnyEnemy : TargetType.AllEnemies;
     protected override IEnumerable<DynamicVar> CanonicalVars => [
-        new PowerVar<FlamingPower>(4)
+        new PowerVar<FlamingPower>(5)
     ];
     
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [
@@ -65,6 +65,6 @@ public class Wildfire() : ModArsonistCard(0,
     
     protected override void OnUpgrade()
     {
-        DynamicVars[nameof(FlamingPower)].UpgradeValueBy(1);
+        DynamicVars[nameof(FlamingPower)].UpgradeValueBy(2);
     }
 }

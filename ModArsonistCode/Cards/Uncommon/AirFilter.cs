@@ -8,6 +8,7 @@ using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
+using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.Powers;
@@ -23,7 +24,7 @@ public class AirFilter() : ModArsonistCard(1,
 {
     public override bool GainsBlock => true;
     protected override IEnumerable<DynamicVar> CanonicalVars => [
-        new CalculationBaseVar(8),
+        new CalculationBaseVar(9),
         new CalculationExtraVar(3),
         new CalculatedBlockVar(ValueProp.Move)
             .WithMultiplier(((Func<CardModel, Creature, Decimal>) ((card, _) => 
@@ -31,6 +32,10 @@ public class AirFilter() : ModArsonistCard(1,
                     .Count((Func<PowerReceivedEntry, bool>) 
                         (e => e.HappenedThisTurn(card.CombatState) && e.Power is DousePower && e.Applier == card.Owner.Creature))))!)
 
+    ];
+    
+    protected override IEnumerable<IHoverTip> ExtraHoverTips => [
+        HoverTipFactory.FromPower<DousePower>()
     ];
 
     protected override async Task OnPlay(

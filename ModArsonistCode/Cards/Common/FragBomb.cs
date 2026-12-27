@@ -21,7 +21,7 @@ public class FragBomb() : ModArsonistCard(1,
     TargetType.AllEnemies)
 {
     protected override IEnumerable<DynamicVar> CanonicalVars => [
-        new DamageVar(12, ValueProp.Move),
+        new DamageVar(10, ValueProp.Move),
         new IntVar("Countdown",3)
     ];
     

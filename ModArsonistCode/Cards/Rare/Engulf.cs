@@ -16,7 +16,7 @@ public class Engulf() : ModArsonistCard(3,
     TargetType.AllEnemies)
 {
     protected override IEnumerable<DynamicVar> CanonicalVars => [
-        new PowerVar<DousePower>(6)
+        new PowerVar<DousePower>(8)
     ];
     
     protected override IEnumerable<IHoverTip> ExtraHoverTips =>

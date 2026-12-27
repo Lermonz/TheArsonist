@@ -21,7 +21,7 @@ public class FuelCanister() : ModArsonistCard(0,
     TargetType.AnyEnemy)
 {
     protected override IEnumerable<DynamicVar> CanonicalVars => [
-        new PowerVar<DousePower>(4)
+        new PowerVar<DousePower>(5)
     ];
     
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [
@@ -68,6 +68,6 @@ public class FuelCanister() : ModArsonistCard(0,
 
     protected override void OnUpgrade()
     {
-        DynamicVars[nameof(DousePower)].UpgradeValueBy(2);
+        DynamicVars[nameof(DousePower)].UpgradeValueBy(3);
     }
 }

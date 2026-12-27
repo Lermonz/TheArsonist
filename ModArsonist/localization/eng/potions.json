@@ -1,0 +1,8 @@
+{
+  "MODARSONIST-BOTTLE_OF_FLAMES.description": "Apply [blue]{FlamingPower}[/blue] [gold]Flaming[/gold].",
+  "MODARSONIST-BOTTLE_OF_FLAMES.title": "Bottle Of Flames",
+  "MODARSONIST-GUNPOWDER_GUMBO.description": "Add [blue]{Cards}[/blue] [gold]{Cards:plural:Bomb|Bombs}[/gold] into your [gold]Hand[/gold]. They're free to play this turn.",
+  "MODARSONIST-GUNPOWDER_GUMBO.title": "Gunpowder Gumbo",
+  "MODARSONIST-OIL_POTION.description": "Apply [blue]{DousePower}[/blue] [gold]Douse[/gold].",
+  "MODARSONIST-OIL_POTION.title": "Oil Potion"
+}

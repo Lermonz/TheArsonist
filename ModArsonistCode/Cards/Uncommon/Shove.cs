@@ -19,7 +19,7 @@ public class Shove() : ModArsonistCard(0,
 {
     protected override IEnumerable<DynamicVar> CanonicalVars => [
         new CalculationBaseVar(8),
-        new ExtraDamageVar(4),
+        new ExtraDamageVar(5),
         //new CalculatedDamageVar(ValueProp.Move).WithMultiplier(((Func<CardModel, Creature, Decimal>) ((card, target) => (Decimal) card.CombatState?.HittableEnemies.Count!))!)
         new CalculatedDamageVar(ValueProp.Move).WithMultiplier((CardModel card, Creature? target) => card.Owner.Creature?.Powers.Count(ShouldCountPower) ?? 0)!
     ];

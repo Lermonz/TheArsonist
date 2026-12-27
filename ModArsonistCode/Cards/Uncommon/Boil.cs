@@ -23,8 +23,8 @@ public class Boil() : ModArsonistCard(2,
 {
     public override bool GainsBlock => true;
     protected override IEnumerable<DynamicVar> CanonicalVars => [
-        new BlockVar(12, ValueProp.Move),
-        new PowerVar<DousePower>(10),
+        new BlockVar(13, ValueProp.Move),
+        new PowerVar<DousePower>(11),
         new CardsVar(1)
     ];
     

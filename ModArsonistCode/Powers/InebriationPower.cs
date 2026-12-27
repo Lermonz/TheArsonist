@@ -13,7 +13,7 @@ using ModArsonist.ModArsonistCode.Powers;
 
 namespace ModArsonist.ModArsonistCode.Powers;
 
-public class InebriationPower() : ModArsonistPower, IAfterFerment
+public class InebriationPower() : ModArsonistPower
 {
     public override PowerType Type =>
         PowerType.Buff;
@@ -23,13 +23,25 @@ public class InebriationPower() : ModArsonistPower, IAfterFerment
     
     protected override IEnumerable<IHoverTip> ExtraHoverTips =>
     [
-        HoverTipFactory.FromKeyword(ArsonistKeywords.Ferment),
         HoverTipFactory.FromPower<DousePower>()
     ];
 
-    public async Task AfterFerment(PlayerChoiceContext choiceContext, CardModel card, Player player)
+    // public async Task AfterFerment(PlayerChoiceContext choiceContext, CardModel card, Player player)
+    // {
+    //     if (player != Owner.Player)
+    //         return;
+    //     Flash();
+    //     Creature target = Owner.Player.RunState.Rng.CombatTargets.NextItem(CombatState.HittableEnemies);
+    //     if (target == null)
+    //         return;
+    //     await PowerCmd.Apply<DousePower>(new ThrowingPlayerChoiceContext(), target, Amount, Owner, null);
+    // }
+    
+    public override async Task AfterPowerAmountChanged(PlayerChoiceContext choiceContext, PowerModel power, decimal amount, Creature? applier,
+        CardModel? cardSource)
     {
-        if (player != Owner.Player)
+        if (amount == 0 || power.GetTypeForAmount(amount) != PowerType.Debuff || power.Owner != Owner ||
+            power is ITemporaryPower || CombatState.CurrentSide != Owner.Side)
             return;
         Flash();
         Creature target = Owner.Player.RunState.Rng.CombatTargets.NextItem(CombatState.HittableEnemies);

@@ -14,7 +14,7 @@ public class TakeCover() : ModArsonistCard(1,
     TargetType.Self)
 {
     protected override IEnumerable<DynamicVar> CanonicalVars => [
-        new PowerVar<TakeCoverPower>(3)
+        new PowerVar<TakeCoverPower>(4)
     ];
 
     protected override async Task OnPlay(

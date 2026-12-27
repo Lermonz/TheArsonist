@@ -19,7 +19,7 @@ public class Alcoholism() : ModArsonistCard(1,
     ];
     
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [
-        HoverTipFactory.FromPower<DousePower>()
+        HoverTipFactory.FromKeyword(ArsonistKeywords.Ferment)
     ];
 
     protected override async Task OnPlay(

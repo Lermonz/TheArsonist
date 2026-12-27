@@ -14,7 +14,7 @@ public class Torrefy() : ModArsonistCard(1,
     TargetType.Self)
 {
     protected override IEnumerable<DynamicVar> CanonicalVars => [
-        new PowerVar<TorrefyPower>(7)
+        new PowerVar<TorrefyPower>(6)
     ];
 
     protected override async Task OnPlay(

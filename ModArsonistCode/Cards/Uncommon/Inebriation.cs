@@ -15,7 +15,7 @@ public class Inebriation() : ModArsonistCard(1,
     TargetType.Self)
 {
     protected override IEnumerable<DynamicVar> CanonicalVars => [
-        new PowerVar<InebriationPower>(4)
+        new PowerVar<InebriationPower>(6)
     ];
     
     protected override IEnumerable<IHoverTip> ExtraHoverTips =>

@@ -24,14 +24,14 @@ public class FlamingPower() : ModArsonistPower
         PowerStackType.Counter;
     
     protected override IEnumerable<DynamicVar> CanonicalVars => [
-        new DamageVar(5, ValueProp.Unblockable)
+        new DamageVar(6, ValueProp.Unblockable)
     ];
 
     public int TriggerDamage
     {
         get
         {
-            return 5 + Owner.CombatState.GetOpponentsOf(Owner)
+            return DynamicVars.Damage.IntValue + Owner.CombatState.GetOpponentsOf(Owner)
                 .Where((Func<Creature, bool>)(c => c.IsAlive))
                 .Sum((Func<Creature, int>)(a => a.GetPowerAmount<TorrefyPower>()));
         }

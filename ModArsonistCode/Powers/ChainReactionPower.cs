@@ -22,11 +22,14 @@ public class ChainReactionPower() : ModArsonistPower
         if (power is FlamingPower && amount > 0)
         {
             Flash();
-            foreach (Creature hittableEnemy in CombatState.HittableEnemies)
+            for (int i = 0; i < Amount; i++)
             {
-                FlamingPower burnPower = hittableEnemy.GetPower<FlamingPower>();
-                if (burnPower != null)
-                    await burnPower.Trigger();
+                foreach (Creature hittableEnemy in CombatState.HittableEnemies)
+                {
+                    FlamingPower burnPower = hittableEnemy.GetPower<FlamingPower>();
+                    if (burnPower != null)
+                        await burnPower.Trigger();
+                }
             }
         }
     }

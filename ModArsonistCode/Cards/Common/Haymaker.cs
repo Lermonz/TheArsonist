@@ -8,20 +8,21 @@ using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Models.Powers;
 using MegaCrit.Sts2.Core.ValueProps;
 using ModArsonist.ModArsonistCode.Cards;
+using ModArsonist.ModArsonistCode.Powers;
 
 namespace ModArsonist.ModArsonistCode.Cards.Common;
 
-public class Haymaker() : ModArsonistCard(2,
+public class Haymaker() : ModArsonistCard(1,
     CardType.Attack, CardRarity.Common,
     TargetType.AnyEnemy)
 {
     protected override IEnumerable<DynamicVar> CanonicalVars => [
-        new DamageVar(22, ValueProp.Move),
-        new PowerVar<VulnerablePower>(1)
+        new DamageVar(15, ValueProp.Move),
+        new PowerVar<FrailNextTurnPower>(1)
     ];
     
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [
-        HoverTipFactory.FromPower<VulnerablePower>()
+        HoverTipFactory.FromPower<FrailPower>()
     ];
 
     protected override async Task OnPlay(
@@ -33,16 +34,16 @@ public class Haymaker() : ModArsonistCard(2,
             .Targeting(play.Target!)
             .WithHitFx("vfx/vfx_attack_blunt")
             .Execute(choiceContext);
-        await PowerCmd.Apply<VulnerablePower>(
+        await PowerCmd.Apply<FrailNextTurnPower>(
             choiceContext,
             Owner.Creature,
-            DynamicVars.Vulnerable.BaseValue,
+            DynamicVars[nameof(FrailNextTurnPower)].BaseValue,
             Owner.Creature,
             this);
     }
 
     protected override void OnUpgrade()
     {
-        DynamicVars.Damage.UpgradeValueBy(4);
+        DynamicVars.Damage.UpgradeValueBy(5);
     }
 }

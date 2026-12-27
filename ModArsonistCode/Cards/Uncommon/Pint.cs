@@ -6,6 +6,7 @@ using MegaCrit.Sts2.Core.CardSelection;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
+using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Models;
 using ModArsonist.ModArsonistCode.Cards;
@@ -22,16 +23,21 @@ public class Pint() : ModArsonistCard(2,
         new EnergyVar(4),
         new CardsVar(2)
     ];
+    
+    protected override IEnumerable<IHoverTip> ExtraHoverTips => [
+        HoverTipFactory.FromKeyword(ArsonistKeywords.Ferment)
+    ];
 
     protected override async Task OnPlay(
         PlayerChoiceContext choiceContext,
         CardPlay play)
     {
         await PlayerCmd.GainEnergy(DynamicVars.Energy.BaseValue, Owner);
-        CardSelectorPrefs prefs = new CardSelectorPrefs(SelectionScreenPrompt, 2);
-        foreach(CardModel card in (await CardSelectCmd.FromHand(choiceContext, Owner, prefs, (Func<CardModel, bool>) (c => !c.GetKeywordsWithSources(KeywordSources.Local).Contains(ArsonistKeywords.Ferment)), this)).ToList())
+        for (int i = 0; i < DynamicVars.Cards.IntValue; i++)
         {
-            //CardCmd.ApplyKeyword(card, ArsonistKeywords.Ferment);
+            CardModel card = Owner.RunState.Rng.CombatCardSelection.NextItem(PileType.Hand.GetPile(Owner).Cards);
+            if (card == null)
+                return;
             await ArsonistCmd.Ferment(choiceContext, card, Owner);
         }
     }
